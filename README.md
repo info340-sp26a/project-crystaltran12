@@ -6,6 +6,6 @@ Group members:
 
 Crystal Doan Tran	
 Angela Nguyen	
-Maximiliano Bange	
+Maximiliano Sequoyah Bange	
 Bouba Katompa	
 Aniketh Khanna

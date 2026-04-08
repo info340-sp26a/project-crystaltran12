@@ -6,12 +6,6 @@ Group members:
 
 Crystal Doan Tran	
 Angela Nguyen	
-<<<<<<< HEAD
-Maximiliano Sequoyah Bange	
-Bouba Katompa	
-Aniketh Khannaq
-=======
 Maximiliano Bange	
 Bouba Katompa.	
 Aniketh Khanna
->>>>>>> d1593ab (Added middle name)

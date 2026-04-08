@@ -4,7 +4,7 @@ This repository contains code for an interactive information web app, created fo
 
 Group members:
 
-Crystal Tran	
+Crystal Doan Tran	
 Angela Nguyen	
 Maximiliano Bange	
 Bouba Katompa	

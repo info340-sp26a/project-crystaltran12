@@ -3,6 +3,9 @@ body {
     font-family: 'Playfair Display', Georgia, serif;
     color: #3d2b1f;
     line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
 }
 
 h1 {

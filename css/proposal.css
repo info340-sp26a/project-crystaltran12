@@ -2,3 +2,7 @@ h1 {
     font-weight: 300;
     font-family:'Times New Roman', Times, serif;
 }
+
+address {
+    font-style: normal; 
+}

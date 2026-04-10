@@ -1,6 +1,15 @@
+body {
+    background-color: lightblue;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #3d2b1f;
+}
+
 h1 {
+    font-weight: 500;
+}
+
+h2 {
     font-weight: 300;
-    font-family:'Times New Roman', Times, serif;
 }
 
 address {

@@ -1,6 +1,14 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(../fonts/Montserrat-Bold.ttf);
+}
+@font-face {
+  font-family: Quicksand;
+  src: url(../fonts/Quicksand-Medium.ttf);
+}
 body {
     background-image: url('../img/bg-pink.png');
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Quicksand', Georgia, serif;
     color: #3d2b1f;
     line-height: 1.8;
     margin: 0 auto;
@@ -23,6 +31,7 @@ html{
 
 h1 {
     font-weight: 500;
+    font-family: 'Montserrat'
 }
 
 h2 {

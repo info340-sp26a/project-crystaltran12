@@ -32,3 +32,17 @@ h2 {
 h3 {
     font-weight: 200;
 }
+
+.flex-Horizontal {
+  display: flex;
+  align-items: flex-start
+}
+
+.flex-Vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.icon{
+    max-width: 5%;
+}

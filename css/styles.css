@@ -44,7 +44,7 @@ h3 {
 
 .flex-Horizontal {
   display: flex;
-  align-items: flex-start
+  align-items: flex-start;
 }
 
 .flex-Vertical {
@@ -54,4 +54,56 @@ h3 {
 
 .icon{
     max-width: 5%;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+button {
+    background-color: rgb(192, 114, 161);
+    color: white;
+    border-radius: 5px;
+    margin: .5em;
+}
+
+button:hover {
+    background-color: rgb(121, 168, 132);
+}
+
+.pannel {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    background-color:rgb(244, 214, 237);
+    border-radius: 10px;
+    color: rgb(192, 114, 161);
+    padding-left: 1em;
+}
+
+.posts {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.post {
+    margin: 2em
+}
+
+.right-rotate {
+    transform: rotate(90deg);
+}
+
+.upsidedown-rotate {
+    transform: rotate(180deg);
+}
+
+.left-rotate {
+    transform: rotate(-90deg);
+}
+
+.small-profile {
+    max-width: 5rem;
+    border-radius: 100%;
+    margin: 1rem;
 }

@@ -34,7 +34,7 @@ h1 {
     font-family: 'Montserrat';
     text-align: center;
     font-size: 3.5rem;
-    color: #87ceeb;
+    color: #483135;
 }
 
 header {
@@ -53,7 +53,7 @@ nav {
 
 nav a {
     text-decoration: none;
-    color: #87ceeb;
+    color: #483135;
     font-family: 'Montserrat';
     font-size: 1rem;
     letter-spacing: 0.05em;
@@ -232,7 +232,7 @@ main ul li:last-child {
 
 .cta h2 {
     font-size: 2rem;
-    color: #87ceeb;
+    color: #483135;
     margin-bottom: 0.5rem;
 }
 

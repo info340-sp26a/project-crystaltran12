@@ -31,7 +31,10 @@ html{
 
 h1 {
     font-weight: 500;
-    font-family: 'Montserrat'
+    font-family: 'Montserrat';
+    text-align: center;
+    font-size: 3.5rem;
+    color: #87ceeb;
 }
 
 h2 {

@@ -108,6 +108,21 @@ button:hover {
     padding-left: 1em;
 }
 
+.cta {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.cta h2 {
+    font-size: 2rem;
+    color: #87ceeb;
+    margin-bottom: 0.5rem;
+}
+
+.cta p {
+    margin-bottom: 1.5rem;
+}
+
 .posts-layout {
     display: flex;
     justify-content: space-between;
@@ -121,6 +136,11 @@ button:hover {
 
 .post {
     margin: 2em
+}
+
+.post img {
+    max-width: 400px;
+    width: 100%;
 }
 
 .right-rotate {

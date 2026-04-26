@@ -108,6 +108,30 @@ button:hover {
     padding-left: 1em;
 }
 
+.hero {
+    background-image: url('../img/bg-xl.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 6rem 2rem;
+    color: #ffffff;
+    border-radius: 20px;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    font-family: 'Montserrat';
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
 .cta {
     text-align: center;
     padding: 3rem 2rem;

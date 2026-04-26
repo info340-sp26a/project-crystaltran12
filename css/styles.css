@@ -114,6 +114,10 @@ button:hover {
     padding-left: 1em;
 }
 
+.auth-box h2 {
+    text-align: left;
+}
+
 main section h2 {
     font-family: 'Montserrat';
     color: #87ceeb;

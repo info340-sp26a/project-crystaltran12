@@ -107,6 +107,12 @@ button:hover {
     padding-left: 1em;
 }
 
+.posts-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .posts {
     display: flex;
     justify-content: space-evenly;

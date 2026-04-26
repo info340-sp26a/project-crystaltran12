@@ -170,7 +170,7 @@ button:hover {
 }
 
 .post img {
-    max-width: 400px;
+    max-width: 100%;
     width: 100%;
 }
 
@@ -222,9 +222,6 @@ button:hover {
         font-size: 1rem;
     }
 
-    .post img {
-        max-width: 100%;
-    }
 }
 
 @media (min-width: 768px) {
@@ -267,5 +264,9 @@ button:hover {
     .posts-layout {
         flex-direction: row;
         align-items: flex-start;
+    }
+
+    .post img {
+        max-width: 400px;
     }
 }

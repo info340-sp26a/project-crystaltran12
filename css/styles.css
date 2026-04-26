@@ -37,6 +37,12 @@ h1 {
     color: #87ceeb;
 }
 
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 nav {
     display: flex;
     justify-content: center;
@@ -159,7 +165,8 @@ button:hover {
 
 .posts {
     display: flex;
-    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
 }
 
 .post {
@@ -167,7 +174,7 @@ button:hover {
 }
 
 .post img {
-    max-width: 400px;
+    max-width: 100%;
     width: 100%;
 }
 
@@ -187,4 +194,83 @@ button:hover {
     max-width: 5rem;
     border-radius: 100%;
     margin: 1rem;
+}
+
+@media (min-width: 480px) {
+    body {
+        padding: 0 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        gap: 0.5rem;
+    }
+
+    nav a {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .hero {
+        padding: 3rem 1rem;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 {
+        text-align: left;
+        margin: 0;
+    }
+
+    nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 0;
+    }
+
+    .hero {
+        padding: 4rem 1.5rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .posts {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .posts-layout {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .post img {
+        max-width: 400px;
+    }
 }

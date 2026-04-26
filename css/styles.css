@@ -118,6 +118,10 @@ button:hover {
     padding-left: 1em;
 }
 
+.pannel p {
+    margin: 0;
+}
+
 .auth-box h2 {
     text-align: left;
 }

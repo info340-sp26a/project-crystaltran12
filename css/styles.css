@@ -299,7 +299,7 @@ main ul li:last-child {
     justify-content: space-between;
 }
 
-.pannel img, .comments, .title h2{
+.cover-photo, .pannel img, .comments, .title h2{
     display: none;
 }
 
@@ -416,7 +416,7 @@ footer{
         
     }
 
-    .pannel img, .title h2{
+    .cover-photo, .pannel img, .title h2{
         display: block;
     }
 

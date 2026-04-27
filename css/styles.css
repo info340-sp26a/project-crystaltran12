@@ -431,4 +431,26 @@ footer{
     }
 }
 
+.cover-section {
+    position: relative;
+    padding: 0 !important;
+}
 
+.cover-section .cover-photo {
+    display: block !important;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 82%;
+    border-radius: 20px;
+}
+
+.cover-section .profile-head {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(244, 214, 237, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 20px 20px;
+    padding: 0.5rem 1rem;
+}

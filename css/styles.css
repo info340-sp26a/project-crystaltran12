@@ -57,6 +57,9 @@ nav a:hover {
     color: #3d2b1f;
 }
 
+input{
+
+}
 a {
     text-decoration: none;
     color: black;
@@ -297,6 +300,7 @@ main ul li:last-child {
 
 input {
     border-radius: 10px;
+    font-family: 'Quicksand';
 }
 
 .profile-head {
@@ -425,7 +429,6 @@ footer{
     .cover-photo, .pannel img, .title h2{
         display: block;
     }
-
 }
 
 

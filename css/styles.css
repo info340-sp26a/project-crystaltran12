@@ -86,7 +86,7 @@ h3 {
 
 .flex-Horizontal {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .flex-Vertical {
@@ -95,9 +95,18 @@ h3 {
 }
 
 .icon{
-    max-width: 5%;
+    max-width: 5rem;
 }
 
+.canvas{
+    max-width: 50%;
+    margin-left:25%;
+    margin-right:25%;
+    }
+
+.palette{
+    max-width: 10rem;
+}
 .bold {
     font-weight: bold;
 }
@@ -375,3 +384,5 @@ footer{
         backdrop-filter: brightness(100%) blur(0px) contrast(100%);
         color: #A3466E;
     }
+
+    

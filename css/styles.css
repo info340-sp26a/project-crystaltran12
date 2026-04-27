@@ -180,9 +180,7 @@ main ul li:last-child {
 }
 
 .hero {
-    background-image: url('../img/bg-xl.jpg');
-    background-size: cover;
-    background-position: center;
+    background-color: #b4ddee;
     text-align: center;
     padding: 6rem 2rem;
     color: #ffffff;
@@ -193,7 +191,6 @@ main ul li:last-child {
     font-size: 3rem;
     font-family: 'Montserrat';
     color: #ffffff;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
     margin-bottom: 0.5rem;
 }
 
@@ -201,7 +198,6 @@ main ul li:last-child {
     font-size: 1.2rem;
     color: #ffffff;
     margin-bottom: 1.5rem;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
 }
 
 .hero-btn {
@@ -332,10 +328,12 @@ footer{
 
     .hero h2 {
         font-size: 1.5rem;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
     }
 
     .hero p {
         font-size: 1rem;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
     }
 
     .pannel img, .comments{
@@ -381,6 +379,9 @@ footer{
     }
 
     .hero {
+        background-image: url('../img/bg-xl.jpg');
+        background-size: cover;
+        background-position: center;
         padding: 4rem 1.5rem;
     }
 

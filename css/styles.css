@@ -76,7 +76,7 @@ h3 {
 
 .flex-Horizontal {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .flex-Vertical {
@@ -85,9 +85,18 @@ h3 {
 }
 
 .icon{
-    max-width: 5%;
+    max-width: 5rem;
 }
 
+.canvas{
+    max-width: 50%;
+    margin-left:25%;
+    margin-right:25%;
+    }
+
+.palette{
+    max-width: 10rem;
+}
 .bold {
     font-weight: bold;
 }
@@ -289,10 +298,16 @@ main ul li:last-child {
     text-align: left;
 }
 
-footer, .username a, .pannel img, .comments, .title h2{
+.username a, .pannel img, .comments, .title h2{
     display: none;
 }
 
+footer{
+        padding: 0rem;
+        padding-bottom: 0.6rem;
+        backdrop-filter: brightness(100%) blur(0px) contrast(100%);
+        color: #A3466E;
+    }
 @media (min-width: 480px) {
     body {
         padding: 0 1rem;
@@ -398,11 +413,7 @@ footer, .username a, .pannel img, .comments, .title h2{
     .username a, .title h2{
         display: block;
     }
-    footer{
-            display: block;
-            padding: 0rem;
-            padding-bottom: 0.6rem;
-            backdrop-filter: brightness(100%) blur(0px) contrast(100%);
-            color: #A3466E;
-        }
+
 }
+
+

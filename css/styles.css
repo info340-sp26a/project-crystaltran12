@@ -295,6 +295,10 @@ main ul li:last-child {
     text-align: left;
 }
 
+input {
+    border-radius: 10px;
+}
+
 .profile-head {
     display: flex;
     justify-content: space-between;
@@ -339,6 +343,11 @@ footer{
 
     .hero p {
         font-size: 1rem;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+    }
+
+    .hero form {
+        margin-top: 1rem;
         text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
     }
 

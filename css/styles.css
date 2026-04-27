@@ -133,7 +133,7 @@ button:hover {
 
 main section h2 {
     font-family: 'Montserrat';
-    color: #87ceeb;
+    color: #483135;
     font-size: 1.8rem;
     text-align: center;
     letter-spacing: 0.05em;
@@ -150,7 +150,7 @@ main section > p {
 
 main section h3 {
     font-family: 'Montserrat';
-    color: #87ceeb;
+    color: #3d2b1f;
     font-size: 1.3rem;
     letter-spacing: 0.04em;
 }
@@ -222,7 +222,9 @@ main ul li:last-child {
 }
 
 .hero-btn:hover {
-    background-color: rgb(121, 168, 132);
+    background-color: #5FA5CB;
+    
+    color: white;
 }
 
 .cta {
@@ -257,7 +259,7 @@ main ul li:last-child {
 }
 
 .post img {
-    max-width: 100%;
+    max-width: 10rem;
     width: 100%;
 }
 
@@ -365,7 +367,11 @@ main ul li:last-child {
         align-items: flex-start;
     }
 
-    .post img {
-        max-width: 400px;
-    }
 }
+
+footer{
+        padding: 0rem;
+        padding-bottom: 0.6rem;
+        backdrop-filter: brightness(100%) blur(0px) contrast(100%);
+        color: #A3466E;
+    }

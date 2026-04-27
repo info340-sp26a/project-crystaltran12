@@ -214,7 +214,6 @@ main ul li:last-child {
 
 .hero-btn:hover {
     background-color: #5FA5CB;
-    
     color: white;
 }
 
@@ -250,8 +249,10 @@ main ul li:last-child {
 }
 
 .post img {
-    max-width: 10rem;
-    width: 100%;
+    image-rendering: pixelated;
+    width: 10rem;
+    height: 10rem;
+    object-fit:cover;
 }
 
 .right-rotate {
@@ -404,10 +405,6 @@ footer{
     .posts-layout {
         flex-direction: row;
         align-items: flex-start;
-    }
-
-    .post img {
-        max-width: 400px;
     }
 
     .auth-container {

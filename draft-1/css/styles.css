@@ -444,15 +444,24 @@ footer{
         flex-direction: row;
         align-items: flex-start;
     }
-
-    .auth-container {
-        display: block;
-        white-space: normal;
-        
-    }
-
-    .cover-photo, .pannel img, .title h2{
-        display: block;
-    }
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    min-height: 60vh;
+    white-space: normal;
 }
 
+.cover-photo, .pannel img, .title h2 {
+    display: block;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-box input {
+    margin-bottom: 1rem;
+}

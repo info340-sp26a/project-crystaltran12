@@ -109,3 +109,23 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.hero {
+    background-color: #b4ddee;
+    text-align: center;
+    padding: 6rem 2rem;
+    color: #ffffff;
+    border-radius: 20px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: rgb(192, 114, 161);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    padding: 0.5em 1em;
+    margin: 0.5em;
+    font-family: 'Montserrat';
+    transition: background-color 0.2s;
+}

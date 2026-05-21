@@ -111,6 +111,9 @@ code {
 }
 
 .hero {
+    background-image: url('bg-xl.jpg');
+    background-size: cover;
+    background-position: center;
     background-color: #b4ddee;
     text-align: center;
     padding: 6rem 2rem;
@@ -128,4 +131,27 @@ code {
     margin: 0.5em;
     font-family: 'Montserrat';
     transition: background-color 0.2s;
+}
+
+.hero h2, .hero p {
+    font-family: 'Montserrat';
+    color: rgb(255, 255, 255);
+    text-shadow: 2px 2px 4px black;
+
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: em;
+
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-btn:hover {
+    background-color: #5FA5CB;
+    color: white;
 }

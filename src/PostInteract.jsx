@@ -29,7 +29,7 @@ function PostHeader(props) {
     const {name, username, profile} = props;
     return(
         <div className="pannel">
-            <img src={"../draft-1/img/"+profile+".png"} alt={"Profile picture of "+name} className="small-profile"/>
+            <img src={"./img/"+profile+".png"} alt={"Profile picture of "+name} className="small-profile"/>
             <div className="username">
                 <h2>{}</h2>
                 <a href="profile.html">{"@"+username}</a>
@@ -45,7 +45,7 @@ function PostContent(props) {
             <div className="post">
                 <h2 className="bold">{title}</h2>
                 <p>{caption}</p>
-                <img src={"../draft-1/img/"+post+".png"} alt={"pixel art of "+title}/>
+                <img src={"./img/"+post+".png"} alt={"pixel art of "+title}/>
                 
             </div>
         </div>

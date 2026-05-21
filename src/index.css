@@ -155,3 +155,31 @@ code {
     background-color: #5FA5CB;
     color: white;
 }
+
+.pannel {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    background-color:rgb(244, 214, 237);
+    border-radius: 10px;
+    color: rgb(192, 114, 161);
+    padding-left: 1em;
+}
+
+.small-profile {
+    max-width: 5rem;
+    border-radius: 100%;
+    margin: 1rem;
+}
+
+.username {
+    line-height: 2rem;
+    font-size: 1.5rem;
+}
+
+footer {
+        padding: 0rem;
+        padding-bottom: 0.6rem;
+        backdrop-filter: brightness(100%) blur(0px) contrast(100%);
+        color: #A3466E;
+    }

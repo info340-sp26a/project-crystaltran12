@@ -109,6 +109,8 @@ button {
     color: white;
     border-radius: 5px;
     margin: .5em;
+    padding: 8px 20px;
+    vertical-align: middle;
 }
 
 button:hover {
@@ -319,6 +321,7 @@ footer{
         color: #A3466E;
     }
 
+/*
 .cover-section {
     position: relative;
     padding: 0 !important;
@@ -329,6 +332,21 @@ footer{
     height: 400px;
     object-fit: cover;
     object-position: center 82%;
+    border-radius: 20px;
+}
+*/
+
+/* fixed styling for cover section */
+
+.cover-section {
+    padding: 0;
+}
+
+.cover-photo {
+    display: block;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 85%;
     border-radius: 20px;
 }
 
@@ -444,6 +462,8 @@ footer{
         flex-direction: row;
         align-items: flex-start;
     }
+}
+
 .auth-container {
     display: flex;
     justify-content: center;

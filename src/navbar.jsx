@@ -1,5 +1,3 @@
-import "./styles.css";
-
 function Navbar({title}) {
     return (
         <header>

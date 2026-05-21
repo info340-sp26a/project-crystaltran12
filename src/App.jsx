@@ -8,7 +8,6 @@ function App() {
     <>
       <Navbar title="Home" />
       <Footer/>
-      <LoginPage />
     </>
   );
 }

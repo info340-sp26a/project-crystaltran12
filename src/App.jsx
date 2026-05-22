@@ -9,8 +9,8 @@ import ProfilePage from './ProfilePage.jsx';
 function App() {
   return (
     <>
-      <Navbar />
       <Routes>
+        <Route path="/" element={ <Navigate to="/home" /> } />
         <Route path="/home" element={ <HeroBanner /> } />
         <Route path="/profile" element={ <ProfilePage /> } />
         <Route path="/explore" element={ <ExplorePage /> } />

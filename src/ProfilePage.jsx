@@ -1,6 +1,6 @@
 import Navbar from "./navbar";
 
-const USER_DATA = {
+const USER_DATA = { //hardcoded will change in the future
     name: "Jane Doe",
     username: "@janedoe",
     bio: "UW INFO 25' Love to create pixel art characters!",
@@ -10,7 +10,7 @@ const USER_DATA = {
     coverPhoto: "img/cover.jpg"
 };
 
-const POSTS = [
+const POSTS = [ //same here
     { id: 1, src: "img/dino-pixel.png", caption: "Pixel dinosaur art", title: "Dino", className: "" },
     { id: 2, src: "img/dino-pixel.png", caption: "Pixel dinosaur art rotated right", title: "Falling Dino", className: "right-rotate" },
     { id: 3, src: "img/dino-pixel.png", caption: "Pixel dinosaur art upsidedown", title: "UpsideDown Dino", className: "upsidedown-rotate" },
@@ -36,7 +36,7 @@ function ProfileHeader(props) {
             <img src={user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
             <div className="profile-head">
                 <div className="flex-Horizontal">
-                    <img src={user.profilePic} alt="Profile picture of user" className="profile-pic-small" /> 
+                    <img src={user.profilePic} alt="Profile picture of user" className="small-profile" /> 
                     <div className="username">
                         <h2>{user.name}</h2>
                         <p>{user.username} <button>Follow</button></p>

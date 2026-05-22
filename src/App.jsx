@@ -1,3 +1,4 @@
+import { Route, Routes, Navigate, Link } from 'react-router';
 import Navbar from './navbar.jsx';
 import { Footer } from './Footer.jsx';
 import { ExplorePage } from './ExplorePage.jsx';
@@ -9,10 +10,13 @@ function App() {
   return (
     <>
       <Navbar />
-      <HeroBanner />
-      <ProfilePage />
-      <ExplorePage />
-      <LoginPage />
+      <Routes>
+        <Route path="/home" element={ <HeroBanner /> } />
+        <Route path="/profile" element={ <ProfilePage /> } />
+        <Route path="/explore" element={ <ExplorePage /> } />
+        <Route path="/login" element={ <LoginPage /> } />
+        <Route path="*" element={ <Navigate to="/home" /> } />
+      </Routes>
       <Footer />
     </>
   );

@@ -1,3 +1,5 @@
+import { NavLink } from 'react-router';
+
 function Navbar({title}) {
     return (
         <header>
@@ -9,11 +11,11 @@ function Navbar({title}) {
                 </form>
             </div>
             <nav>
-                <a href="index.html">Home</a>
-                <a href="profile.html">Profile</a>
-                <a href="post-interact.html">Explore</a>
-                <a href="canvas.html">Create</a>
-                <a href="login.html">Log In</a>
+                <NavLink to="/home">Home</NavLink>
+                <NavLink to="/profile">Profile</NavLink>
+                <NavLink to="/explore">Explore</NavLink>
+                <NavLink to="/canvas">Create</NavLink>
+                <NavLink to="/login">Log In</NavLink>
             </nav>
         </header>
     );

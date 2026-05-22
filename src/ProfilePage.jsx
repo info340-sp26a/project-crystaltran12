@@ -1,0 +1,83 @@
+import Navbar from "./navbar";
+
+const USER_DATA = {
+    name: "Jane Doe",
+    username: "@janedoe",
+    bio: "UW INFO 25' Love to create pixel art characters!",
+    location: "Seattle, WA",
+    joined: "January 2026",
+    profilePic: "img/profile_pic.png",
+    coverPhoto: "img/cover.jpg"
+};
+
+const POSTS = [
+    { id: 1, src: "img/dino-pixel.png", caption: "Pixel dinosaur art", title: "Dino", className: "" },
+    { id: 2, src: "img/dino-pixel.png", caption: "Pixel dinosaur art rotated right", title: "Falling Dino", className: "right-rotate" },
+    { id: 3, src: "img/dino-pixel.png", caption: "Pixel dinosaur art upsidedown", title: "UpsideDown Dino", className: "upsidedown-rotate" },
+    { id: 4, src: "img/dino-pixel.png", caption: "Pixel dinosaur art rotated left", title: "Laying Dino",  className: "left-rotate" },
+];
+
+export default function ProfilePage() {
+    return (
+        <div>
+            <Navbar title="Profile" />
+            <ProfileHeader user={USER_DATA} />
+            <AboutMe user={USER_DATA} />
+            <RecentPosts posts={POSTS} />
+        </div>
+    );
+}
+
+function ProfileHeader(props) {
+    let user = props.user;
+
+    return (
+        <div className="cover-section">
+            <img src={user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
+            <div className="profile-head">
+                <div className="flex-Horizontal">
+                    <img src={user.profilePic} alt="Profile picture of user" className="profile-pic-small" /> 
+                    <div className="username">
+                        <h2>{user.name}</h2>
+                        <p>{user.username} <button>Follow</button></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function AboutMe(props) {
+    let user = props.user
+
+    return (
+        <section className="about-me">
+            <h2 className="bold">About Me</h2>
+            <p>{user.bio}</p>
+            <p>{user.location}</p>
+            <p>Joined {user.joined}</p>
+        </section>
+    );
+}
+
+function RecentPosts(props) {
+    let posts = props.posts
+
+    let postCards = posts.map(function(post) {
+        return (
+            <div key={post.id} className="post">
+                <img src={post.src} alt={post.caption} className={post.className} />
+                <p>{post.title}</p>
+            </div>
+        );
+    });
+
+    return (
+        <section>
+            <h2 className="bold"><a href="post-interact.html">Recent Posts</a></h2>
+            <div className="posts">
+                {postCards}
+            </div>
+        </section>
+    );
+}

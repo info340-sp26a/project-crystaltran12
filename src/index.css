@@ -239,6 +239,19 @@ input {
     margin-bottom: 1rem;
 }
 
+.pannel img, .comments{
+    display: none;
+}
+
+
+.accordion-collapse:not(.show) {
+  display: none;
+}
+
+.accordion-collapse.show {
+  display: block;
+}
+
 @media (min-width: 480px) {
     body {
         padding: 0 1rem;
@@ -276,7 +289,7 @@ input {
         text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
     }
 
-    .comments{
+    .comments, .pannel img{
         display: block;
     }
 }

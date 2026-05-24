@@ -1,27 +1,53 @@
+import { useState } from "react"
+import Dropdown from 'react-bootstrap/Dropdown';
+import Accordion from "react-bootstrap/Accordion"
 
-const userInfo = [{name:"Jane Doe", username:"janedoe", profile:"profile_pic", posts:[{title:"Dino", caption:"My first pixel art", post:"dino-pixel"}, {title:"Falling Dino", caption:"My second pixel art", post:"dino-pixel"}, {title:"UpsideDown Dino", caption:"My third pixel art", post:"dino-pixel"}, {title:"Laying Dino", caption:"My fourth pixel art", post:"dino-pixel"}]},
-{name:"Angela", username:"nguyenka", profile:"profile_pic", posts: [{title:"Lucky block", caption:"An extremely lucky block", post:"lucky-block"}]},
-{name:"Max", username:"mbange", profile:"smiley", posts: [{username:"mbange", title:"Smiley!!", caption:"The epitome of happiness", post:"smiley"}]}]
+import DEFAULT_USERS from './data/users.json';
+import INITIAL_POSTS from './data/posts.json';
+import INITIAL_COMMENTS from './data/comments.json';
+import { AccordionBody } from "react-bootstrap";
 
 export function PostInteract(props) {
-    const userPostsArr = userInfo.map((userPostObj) => {
-        let postElemArr = userPostObj.posts.map((postObj) => {
-            return <PostContent title={postObj.title} caption={postObj.caption} post={postObj.post}/>
+    const [commentStateArray, setCommentStateArray] = useState(INITIAL_COMMENTS);
+
+    const userPostsArr = DEFAULT_USERS.map((userObj) => {
+        const postElemArr = INITIAL_POSTS.map((postObj) => {
+            if(postObj.username == userObj.username) {
+                const commentElemArr = INITIAL_COMMENTS.map((commentObj) => {
+                    if(commentObj.postID == postObj.id) {
+                        return(
+                            <div className="flex-Horizontal" key={commentObj.timestamp}>
+                                <p className="bold">{"@"+commentObj.username}</p>
+                                <p>{": "+commentObj.text}</p>
+                            </div>
+                        )
+                    }
+                })
+                return(
+                    <div className="post" key={postObj.id}>
+                        <PostContent title={postObj.title} caption={postObj.caption} post={postObj.post} />
+                        <InteractionForm comments={commentElemArr}/>
+                    </div>
+                )
+            }
         })
+
         return (
-            <section>
-                <PostHeader name={userPostObj.name} username={userPostObj.username} profile={userPostObj.profile} />
-                <div className="posts">
+            <Accordion.Item eventKey={userObj.name}>
+                <Accordion.Header>
+                    <PostHeader name={userObj.name} username={userObj.username} profile={userObj.profile} />
+                </Accordion.Header>
+                <Accordion.Body className="posts">
                     {postElemArr}
-                </div>
-            </section>
+                </Accordion.Body>
+            </Accordion.Item>
         )
     })
 
     return (
-        <>
+        <Accordion alwaysOpen>
             {userPostsArr}
-        </>
+        </Accordion>
     )
 }
 
@@ -31,7 +57,7 @@ function PostHeader(props) {
         <div className="pannel">
             <img src={"./img/"+profile+".png"} alt={"Profile picture of "+name} className="small-profile"/>
             <div className="username">
-                <h2>{}</h2>
+                <h2>{name}</h2>
                 <a href="profile.html">{"@"+username}</a>
             </div>
         </div>
@@ -41,20 +67,17 @@ function PostHeader(props) {
 function PostContent(props) {
     const {title, caption, post} = props
     return (
-        <div className="posts">
-            <div className="post">
-                <h2 className="bold">{title}</h2>
-                <p>{caption}</p>
-                <img src={"./img/"+post+".png"} alt={"pixel art of "+title}/>
-                
-            </div>
-        </div>
+        <>
+            <h2 className="bold">{title}</h2>
+            <p>{caption}</p>
+            <img src={"./img/"+post+".png"} alt={"pixel art of "+title}/>
+            
+        </>
     )
 }
 
-
-/*
 function InteractionForm(props) {
+    const { comments } = props
     const handleClick = (event) => {
         event.preventDefault();
         console.log("Clicked Post");
@@ -64,17 +87,15 @@ function InteractionForm(props) {
             <div className="pannel">
                 <p className="bold">5</p>
                 <button>Like</button>
-                <p className="bold">1</p>
                 <button>Comment</button>
             </div>
             <form>
-                <input type="comment" placeholder="Write a comment">
+                <input type="comment" placeholder="Write a comment"/>
             </form>
-            <div class="comments">
-                <h3 class="bold">Comments</h3>
-                <p>"Why is it sideways?"</p>
+            <div className="comments">
+                <h3 className="bold">Comments</h3>
+                {comments}
             </div>
         </>
     )
 }
-*/

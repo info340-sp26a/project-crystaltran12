@@ -1,0 +1,8 @@
+[
+    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "post":"dino-pixel", "id":1},
+    {"username":"janedoe", "title":"Falling Dino", "caption":"My second pixel art", "post":"dino-pixel", "id":2},
+    {"username":"janedoe", "title":"UpsideDown Dino", "caption":"My third pixel art", "post":"dino-pixel", "id":3},
+    {"username":"janedoe", "title":"Laying Dino", "caption":"My fourth pixel art", "post":"dino-pixel", "id":4},
+    {"username":"nguyenka", "title":"Lucky block", "caption":"An extremely lucky block", "post":"lucky-block", "id":5},
+    {"username":"mbange", "title":"Smiley!!", "caption":"The epitome of happiness", "post":"smiley", "id":6}
+]

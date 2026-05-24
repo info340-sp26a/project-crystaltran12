@@ -1,4 +1,4 @@
-import { Canvas } from "./Canvas"
+import { Canvas } from "./Canvas.jsx"
 
 export function CanvasPage(props) {
     return (

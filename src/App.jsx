@@ -5,6 +5,7 @@ import { ExplorePage } from './ExplorePage.jsx';
 import LoginPage from './LoginPage.jsx';
 import HeroBanner from './HeroBanner.jsx';
 import ProfilePage from './ProfilePage.jsx';
+import { CanvasPage } from './CanvasPage.jsx';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/profile" element={ <ProfilePage /> } />
         <Route path="/explore" element={ <ExplorePage /> } />
         <Route path="/login" element={ <LoginPage /> } />
+        <Route path="/canvas" element={ <CanvasPage /> } />
         <Route path="*" element={ <Navigate to="/home" /> } />
       </Routes>
       <Footer />

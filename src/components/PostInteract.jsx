@@ -5,31 +5,41 @@ import INITIAL_POSTS from '../data/posts.json';
 import INITIAL_COMMENTS from '../data/comments.json';
 
 export function PostInteract(props) {
+
     const [commentStateArray, setCommentStateArray] = useState(INITIAL_COMMENTS);
+
+    function addComment(postObj, text) {
+        const newComment = {
+            postID: postObj.id,
+            username: "janedoe",
+            timestamp: Date.now(),
+            text: text
+        }
+
+        setCommentStateArray([...commentStateArray, newComment]);
+    }
 
     const userPostsArr = DEFAULT_USERS.map((userObj) => {
         let postElemArr = INITIAL_POSTS.map((postObj) => {
             if(postObj.username == userObj.username) {
-                const commentElemArr = INITIAL_COMMENTS.map((commentObj) => {
-                    if(commentObj.postID == postObj.id) {
-                        return(
-                            <div className="flex-Horizontal" key={commentObj.timestamp}>
-                                <p className="bold">{"@"+commentObj.username}</p>
-                                <p>{": "+commentObj.text}</p>
-                            </div>
-                        )
-                    }
+                const commentElemArr = commentStateArray.filter(commentObj => commentObj.postID == postObj.id).map(commentObj => {
+                    return(
+                        <div className="flex-Horizontal" key={commentObj.timestamp}>
+                            <p className="bold">{"@" + commentObj.username}</p>
+                            <p>{": " + commentObj.text}</p>
+                        </div>
+                    )
                 })
                 return(
                     <div className="post" key={postObj.id}>
                         <PostContent title={postObj.title} caption={postObj.caption} post={postObj.post}/>
-                        <InteractionForm comments={commentElemArr}/>
+                        <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment}/>
                     </div>
                 )
             }
         })
         return (
-            <section>
+            <section key={userObj.username}>
                 <PostHeader name={userObj.name} username={userObj.username} profile={userObj.profile} />
                 <div className="posts">
                     {postElemArr}
@@ -72,23 +82,30 @@ function PostContent(props) {
 
 
 function InteractionForm(props) {
-    const { comments } = props;
-    const handleClick = (event) => {
-        event.preventDefault();
-        console.log("Clicked Post");
+    const { comments, postObj, addComment } = props;
+
+    const [inputtedText, setInputtedText] = useState('');
+
+    const handleChange = (event) => {
+        const value = event.target.value;
+        setInputtedText(value);
     }
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        addComment(postObj, inputtedText)
+        setInputtedText('');
+    }
+
     return (
         <>
-            <div className="pannel">
-                <p className="bold">5</p>
-                <button>Like</button>
+            <form onSubmit={handleSubmit} className="flex-Vertical">
                 <button>Comment</button>
-            </div>
-            <form>
-                <input type="comment" placeholder="Write a comment"/>
+                <textarea type="comment" placeholder="Write a comment" onChange={handleChange} value={inputtedText}/>
             </form>
-            <div class="comments">
-                <h3 class="bold">Comments</h3>
+            <div className="comments">
+                <h3 className="bold">Comments</h3>
                 {comments}
             </div>
         </>

@@ -7,6 +7,6 @@
     {"postID":3, "timestamp": 1320162060005, "username":"mbange", "text":"Very creative"},
     {"postID":4, "timestamp": 1320162120000, "username":"mbange", "text":"How is bro laying on its tail?"},
     {"postID":4, "timestamp": 1320162120005, "username":"nguyenka", "text":"Love this series"},
-    {"postID":5, "timestamp": 1320224280000, "username":"janedoe", "text":["Why is it sideways?"]},
-    {"postID":6, "timestamp": 1320224640000, "username":"janedoe", "text":["Wow, I can see that you set it as your profile picture"]}
+    {"postID":5, "timestamp": 1320224280000, "username":"janedoe", "text":"Why is it sideways?"},
+    {"postID":6, "timestamp": 1320224640000, "username":"janedoe", "text":"Wow, I can see that you set it as your profile picture"}
 ]

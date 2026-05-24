@@ -204,7 +204,7 @@ button:hover {
     background-color: rgb(121, 168, 132);
 }
 
-input {
+input, textarea {
     border-radius: 10px;
     font-family: 'Quicksand';
 }

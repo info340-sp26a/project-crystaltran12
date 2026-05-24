@@ -61,7 +61,7 @@ nav a {
 }
 
 .hero {
-    background-image: url('./img/bg-xl.jpg');
+    background-image: url('./img/bg-blue.png');
     background-size: cover;
     background-position: center;
     background-color: #b4ddee;
@@ -319,7 +319,7 @@ input {
     }
 
     .hero {
-        background-image: url('./img/bg-xl.jpg');
+        background-image: url('./img/bg-blue.png');
         background-size: cover;
         background-position: center;
         padding: 4rem 1.5rem;

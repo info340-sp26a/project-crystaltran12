@@ -1,11 +1,11 @@
 import { useState } from "react"
+import { NavLink } from 'react-router';
 import Dropdown from 'react-bootstrap/Dropdown';
 import Accordion from "react-bootstrap/Accordion"
 
 import DEFAULT_USERS from './data/users.json';
 import INITIAL_POSTS from './data/posts.json';
 import INITIAL_COMMENTS from './data/comments.json';
-import { AccordionBody } from "react-bootstrap";
 
 export function PostInteract(props) {
     const [commentStateArray, setCommentStateArray] = useState(INITIAL_COMMENTS);
@@ -34,9 +34,7 @@ export function PostInteract(props) {
 
         return (
             <Accordion.Item eventKey={userObj.name}>
-                <Accordion.Header>
                     <PostHeader name={userObj.name} username={userObj.username} profile={userObj.profile} />
-                </Accordion.Header>
                 <Accordion.Body className="posts">
                     {postElemArr}
                 </Accordion.Body>
@@ -58,8 +56,9 @@ function PostHeader(props) {
             <img src={"./img/"+profile+".png"} alt={"Profile picture of "+name} className="small-profile"/>
             <div className="username">
                 <h2>{name}</h2>
-                <a href="profile.html">{"@"+username}</a>
+                <NavLink to="/profile">{"@"+username}</NavLink>
             </div>
+            <Accordion.Header>Posts</Accordion.Header>
         </div>
     )
 }
@@ -85,17 +84,20 @@ function InteractionForm(props) {
     return (
         <>
             <div className="pannel">
-                <p className="bold">5</p>
                 <button>Like</button>
+                <p className="bold">5</p>
                 <button>Comment</button>
             </div>
             <form>
                 <input type="comment" placeholder="Write a comment"/>
             </form>
-            <div className="comments">
-                <h3 className="bold">Comments</h3>
-                {comments}
-            </div>
+            <Accordion className="comments">
+                <div className="flex-Horizontal">
+                    <h3 className="bold">Comments</h3>
+                    <Accordion.Header>open</Accordion.Header>                    
+                </div>
+                <Accordion.Body>{comments}</Accordion.Body>
+            </Accordion>
         </>
     )
 }

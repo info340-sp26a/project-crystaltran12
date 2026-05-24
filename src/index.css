@@ -109,7 +109,7 @@ nav a {
 .pannel {
     display: flex;
     align-items: center;
-    justify-content: left;
+    justify-content:left;
     background-color:rgb(244, 214, 237);
     border-radius: 10px;
     color: rgb(192, 114, 161);
@@ -251,6 +251,13 @@ input {
 .accordion-collapse.show {
   display: block;
 }
+
+.accordion-header button{
+    border: none;
+    background: none;
+    color: black;
+}
+
 
 @media (min-width: 480px) {
     body {

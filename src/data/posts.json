@@ -1,8 +1,8 @@
 [
-    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "post":"dino-pixel", "id":1},
-    {"username":"janedoe", "title":"Falling Dino", "caption":"My second pixel art", "post":"dino-pixel", "id":2},
-    {"username":"janedoe", "title":"UpsideDown Dino", "caption":"My third pixel art", "post":"dino-pixel", "id":3},
-    {"username":"janedoe", "title":"Laying Dino", "caption":"My fourth pixel art", "post":"dino-pixel", "id":4},
-    {"username":"nguyenka", "title":"Lucky block", "caption":"An extremely lucky block", "post":"lucky-block", "id":5},
-    {"username":"mbange", "title":"Smiley!!", "caption":"The epitome of happiness", "post":"smiley", "id":6}
+    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "src":"public/img/dino-pixel.png", "id":1},
+    {"username":"janedoe", "title":"Falling Dino", "caption":"My second pixel art", "src":"img/dino-pixel.png", "id":2, "class":"right-rotate"},
+    {"username":"janedoe", "title":"UpsideDown Dino", "caption":"My third pixel art", "src":"img/dino-pixel.png", "id":3, "class":"upsidedown-rotate"},
+    {"username":"janedoe", "title":"Laying Dino", "caption":"My fourth pixel art", "src":"img/dino-pixel.png", "id":4, "class":"left-rotate"},
+    {"username":"nguyenka", "title":"Lucky block", "caption":"An extremely lucky block", "src":"img/lucky-block.png", "id":5, "class":"right-rotate"},
+    {"username":"mbange", "title":"Smiley!!", "caption":"The epitome of happiness", "src":"img/smiley.png", "id":6}
 ]

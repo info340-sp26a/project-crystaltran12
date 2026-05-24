@@ -10,7 +10,7 @@ function Navbar({title}) {
                 </form>
             <nav>
                 <NavLink to="/home">Home</NavLink>
-                <NavLink to="/profile">Profile</NavLink>
+                <NavLink to="/profile/janedoe">Profile</NavLink>
                 <NavLink to="/explore">Explore</NavLink>
                 <NavLink to="/canvas">Create</NavLink>
                 <NavLink to="/login">Log In</NavLink>

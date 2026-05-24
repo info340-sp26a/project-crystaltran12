@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NavLink } from 'react-router';
 
 import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
@@ -32,7 +33,7 @@ export function PostInteract(props) {
                 })
                 return(
                     <div className="post" key={postObj.id}>
-                        <PostContent title={postObj.title} caption={postObj.caption} post={postObj.post}/>
+                        <PostContent post={postObj}/>
                         <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment}/>
                     </div>
                 )
@@ -40,7 +41,7 @@ export function PostInteract(props) {
         })
         return (
             <section key={userObj.username}>
-                <PostHeader name={userObj.name} username={userObj.username} profile={userObj.profile} />
+                <PostHeader name={userObj.name} username={userObj.username} profile={userObj.profilePic} />
                 <div className="posts">
                     {postElemArr}
                 </div>
@@ -59,22 +60,22 @@ function PostHeader(props) {
     const {name, username, profile} = props;
     return(
         <div className="pannel">
-            <img src={"./img/"+profile+".png"} alt={"Profile picture of "+name} className="small-profile"/>
+            <img src={profile} alt={"Profile picture of "+name} className="small-profile"/>
             <div className="username">
                 <h2>{name}</h2>
-                <a href="profile.html">{"@"+username}</a>
+                <NavLink to={"/profile/"+username}>{"@"+username}</NavLink>
             </div>
         </div>
     )
 }
 
 function PostContent(props) {
-    const {title, caption, post} = props
+    const {post} = props
     return (
         <>
-            <h2 className="bold">{title}</h2>
-            <p>{caption}</p>
-            <img src={"./img/"+post+".png"} alt={"pixel art of "+title}/>
+            <h2 className="bold">{post.title}</h2>
+            <p>{post.caption}</p>
+            <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>
             
         </>
     )

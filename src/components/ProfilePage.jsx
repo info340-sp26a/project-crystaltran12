@@ -1,4 +1,17 @@
 import Navbar from "./navbar";
+import { Outlet } from "react-router";
+
+export default function PetPage(props) {
+    return (
+        <div>
+            <Navbar title="Profile"/>
+            <Outlet/>
+        </div>
+    )
+}
+
+/*
+import DEFAULT_USERS from '../data/users.json';
 
 const USER_DATA = { //hardcoded will change in the future
     name: "Jane Doe",
@@ -81,3 +94,4 @@ function RecentPosts(props) {
         </section>
     );
 }
+*/

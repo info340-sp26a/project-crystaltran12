@@ -1,54 +1,118 @@
-import React from 'react';
+import React, { useState } from "react";
 
-export function Canvas(props){
-	return(
-		<div>
-		{props.pixelGrid.map(
-		function(pixelGrid){
-			return <PixelRow key={pixelGrid.index} pixelArray={pixelGrid.pixelGrid} size={pixelGrid.size}/>;
+export function Canvas(props) {
+	const rows = props.rows;
+	const cols = props.cols;
+	const size = props.size;
+
+
+
+	
+	const handleMouseDown = function(r, c) {
+		setIsMouseDown(true);
+		paint(r, c);
+	};
+
+	const handleMouseUp = function() {
+		setIsMouseDown(false);
+	};
+
+	const handleMouseEnter = function(r, c) {
+		if (click) {
+			paint(r, c);
 		}
-	)}
-	</div>
-	);
-}
+	};
 
-export function PixelRow(props){
-	return(
-		<div>
-				{
-				
-				props.pixelArray.map(
-					function(pixel){
-						console.log(<Pixel key={pixel.key} pixelData={pixel} size={pixel.size}/>);
-						return <Pixel key={pixel.key} pixelData={pixel} size={pixel.size}/>;
+	const [grid, setGrid] = useState(function() {
+		return PixelGrid(rows, cols);
+	});
+
+	const [color, setColor] = useState("black");
+	const [click, setIsMouseDown] = useState(false);
+
+
+
+
+
+	function paint(r, c) {
+		setGrid(function (prev) {
+			return prev.map(function (row, rowSelect) {
+				return row.map(function (cell, colorSelect) {
+					if (rowSelect === r && colorSelect === c) {
+						return color;
+					} else {
+						return cell;
 					}
-				)
-				}
-				{/*
-				<Pixel />
-				<Pixel />
-				<Pixel />*/
-				}
+				});
+			});
+		});
+	}
+
+
+
+
+
+	return (
+		<div style={{ userSelect: "none" }} 
+			onMouseLeave={handleMouseUp} 
+			onMouseUp={handleMouseUp}
+		>
+		
+		<div style={{
+			display: "grid",
+			gridTemplateColumns: "repeat(" + cols + ", " + size + "px)"
+		}}>
+
+
+		{grid.map(function (row, r) {
+
+			return row.map(function (color, c) {
+
+				return (
+					<div key={String(r) + "-" + String(c)}
+
+						onMouseDown={function () {
+							handleMouseDown(r, c);
+						}}
+
+						onMouseEnter={function () {
+							handleMouseEnter(r, c);
+						}}
+
+						style={{
+							width: size,
+							height: size,
+							backgroundColor: color,
+							boxSizing: "border-box",
+							border: "1px solid #eee"
+						}}
+
+					/>
+				);
+			});
+		})}
+
+		</div>
 		</div>
 	);
 }
 
-// Pixel arguments are Size and Color
-export function Pixel(props){
-	const color = props.pixelData.color;
-	const size = props.size;
 
-	const handleClick = function(event){
-		if (color == "black"){
-			color == "white";
-		}else{
-			color == "black";
-		}
-	}
-		
-	return(
-		<div className='d-inline-block' height={size+"px"} width={size+"px"} background-color={color}/>
-		//<div className='d-inline-block' display={"block"} height={"20px"} width={"20px"} background-color={"blue"}></div>
-	);
-	
+
+
+
+function PixelGrid(rows, cols, color) {
+	let pixelGrid = [];
+
+	Array.from({ length: rows }).forEach(function (_, r) {
+		let pixelRow = [];
+
+			Array.from({ length: cols }).forEach(function (_, c) {
+				pixelRow.push(color);
+			});
+
+		pixelGrid.push(pixelRow);
+	});
+
+  return pixelGrid;
 }

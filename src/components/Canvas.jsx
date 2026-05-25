@@ -7,6 +7,7 @@ export function Canvas(props) {
 
 
 
+
 	
 	const handleMouseDown = function(r, c) {
 		setIsMouseDown(true);
@@ -24,20 +25,24 @@ export function Canvas(props) {
 	};
 
 	const [grid, setGrid] = useState(function() {
-		return PixelGrid(rows, cols);
+		return PixelGrid(rows, cols, props.bgcolor);
 	});
 
-	const [color, setColor] = useState(props.color);
+	const [color, setColor] = useState(props.drawcolor);
 	const [click, setIsMouseDown] = useState(false);
 
 
 
 
 
-	
+
 	function colorChange(event) {
     	setColor(event.target.value);
   	}
+
+	function clearCanvas(event) {
+		setGrid(PixelGrid(rows, cols, props.bgcolor));
+	}
 
 	function paint(r, c) {
 		setGrid(function (prev) {
@@ -57,26 +62,49 @@ export function Canvas(props) {
 
 
 
+
 	return (
 		<div style={{ userSelect: "none" }} 
 			onMouseLeave={handleMouseUp} 
 			onMouseUp={handleMouseUp}
 		>
+			<div>
+				<input
+					type="color"
+					value={color}
+					onChange={function (event) {
+					colorChange(event);
+				}}/>
 
-		<div style={{ marginBottom: "10px" }}>
-        	<input
-         		type="color"
-        		value={color}
-				onChange={function (event) {
-           		colorChange(event);
-         	 }}/>
-     	</div>
-		
+				<button className="hero-btn"
+
+					onClick={function () {
+							exportImage();
+						}}>
+
+					Export PNG
+				</button>
+
+				<button className="hero-btn"
+
+					onClick={function () {
+						clearCanvas();
+					}}>
+
+					Clear Canvas
+				</button>
+
+			</div>
+
+
+
+
+
+
 		<div style={{
 			display: "grid",
 			gridTemplateColumns: "repeat(" + cols + ", " + size + "px)"
 		}}>
-
 
 		{grid.map(function (row, r) {
 

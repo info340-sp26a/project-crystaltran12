@@ -7,7 +7,6 @@ import HeroBanner from './HeroBanner.jsx';
 import ProfilePage from './ProfilePage.jsx';
 import { CanvasPage } from './CanvasPage.jsx';
 import { UserDetail } from './UserDetail.jsx';
-
 function App() {
   return (
     <>

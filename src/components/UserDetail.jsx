@@ -1,5 +1,6 @@
 import { useParams, NavLink } from "react-router";
 import _ from "lodash";
+import { Accordion } from "react-bootstrap";
 
 import DEFAULT_USERS from '../data/users.json';
 import DEFAULT_POSTS from '../data/posts.json';
@@ -49,10 +50,17 @@ function AboutMe(props) {
 
     return (
         <section className="about-me">
-            <h2 className="bold">About Me</h2>
-            <p>{user.bio}</p>
-            <p>{user.location}</p>
-            <p>Joined {user.joined}</p>
+            <Accordion>
+                <div className="flex-Horizontal">
+                    <h2 className="bold">About Me</h2>
+                    <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
+                </div>
+                <Accordion.Body>
+                    <p>{user.bio}</p>
+                    <p>{user.location}</p>
+                    <p>Joined {user.joined}</p>  
+                </Accordion.Body>
+            </Accordion>
         </section>
     );
 }
@@ -71,10 +79,15 @@ function RecentPosts(props) {
 
     return (
         <section>
-            <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
-            <div className="posts">
-                {postCards}
-            </div>
+            <Accordion>
+                <div className="flex-Horizontal">
+                   <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
+                   <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
+                </div>
+                <Accordion.Body className="posts">
+                    {postCards}
+                </Accordion.Body>                
+            </Accordion>
         </section>
     );
 }

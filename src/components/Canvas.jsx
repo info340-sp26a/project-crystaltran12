@@ -58,6 +58,24 @@ export function Canvas(props) {
 		});
 	}
 
+	function exportImage() {
+		const canvas = document.createElement("canvas");
+			canvas.width = cols * size;
+			canvas.height = rows * size;
+		const ctx = canvas.getContext("2d");
+
+		for (let r = 0; r < rows; r++) {
+			for (let c = 0; c < cols; c++) {
+				ctx.fillStyle = grid[r][c];
+				ctx.fillRect(c * size, r * size, size, size);
+			}
+		}
+		
+		const link = document.createElement("a");
+		link.download = "canvas.png";
+		link.href = canvas.toDataURL("image/png");
+		link.click();
+ 	}
 
 
 
@@ -73,20 +91,20 @@ export function Canvas(props) {
 					type="color"
 					value={color}
 					onChange={function (event) {
-					colorChange(event);
-				}}/>
+						colorChange(event);
+					}}>
+
+				</input>
 
 				<button className="hero-btn"
-
 					onClick={function () {
-							exportImage();
-						}}>
+						exportImage();
+					}}>
 
 					Export PNG
 				</button>
 
 				<button className="hero-btn"
-
 					onClick={function () {
 						clearCanvas();
 					}}>
@@ -111,7 +129,7 @@ export function Canvas(props) {
 			return row.map(function (color, c) {
 
 				return (
-					<div key={String(r) + "-" + String(c)}
+					<div key={r + "-" + c}
 
 						onMouseDown={function () {
 							handleMouseDown(r, c);
@@ -146,15 +164,13 @@ export function Canvas(props) {
 function PixelGrid(rows, cols, color) {
 	let pixelGrid = [];
 
-	Array.from({ length: rows }).forEach(function (_, r) {
-		let pixelRow = [];
+	for (let r = 0; r < rows; r++) {
+ 		let pixelRow = [];
 
-			Array.from({ length: cols }).forEach(function (_, c) {
-				pixelRow.push(color);
-			});
-
+		for (let c = 0; c < cols; c++) {
+			pixelRow.push(color);
+		}
 		pixelGrid.push(pixelRow);
-	});
-
+	}
   return pixelGrid;
 }

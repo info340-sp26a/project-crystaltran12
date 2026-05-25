@@ -5,6 +5,7 @@ export function InteractionForm(props) {
     const { comments, postObj, addComment } = props;
 
     const [inputtedText, setInputtedText] = useState('');
+    const [likeState, setLikeState] = useState(0);
 
     const handleChange = (event) => {
         const value = event.target.value;
@@ -18,12 +19,21 @@ export function InteractionForm(props) {
         setInputtedText('');
     }
 
+    const handleClick = (event) => {
+        setLikeState(likeState + 1);
+    }
+
     return (
         <>
-            <form onSubmit={handleSubmit} className="flex-Vertical">
-                <button>Comment</button>
-                <textarea type="comment" placeholder="Write a comment" onChange={handleChange} value={inputtedText}/>
-            </form>
+            <div className="comment-flex-Horizontal comment-Form">
+
+                <form onSubmit={handleSubmit} className="flex-Vertical">
+                    <button>Comment</button>
+                    <textarea type="comment" placeholder="Write a comment" onChange={handleChange} value={inputtedText}/>
+                </form>
+                <button onClick={handleClick} className="like"><img src="../img/like.png"/>{likeState}</button>              
+            </div>
+            
             <Accordion className="comments">
                 <div className="flex-Horizontal">
                     <h3 className="bold">Comments</h3>

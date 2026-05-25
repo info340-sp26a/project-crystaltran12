@@ -27,7 +27,7 @@ export function PostInteract(props) {
             if(postObj.username == userObj.username) {
                 const commentElemArr = commentStateArray.filter(commentObj => commentObj.postID == postObj.id).map(commentObj => {
                     return(
-                        <div className="flex-Horizontal" key={commentObj.timestamp}>
+                        <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
                             <p className="bold">{"@" + commentObj.username}</p>
                             <p>{": " + commentObj.text}</p>
                         </div>

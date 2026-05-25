@@ -266,6 +266,32 @@ input, textarea {
     background-color:rgb(121, 168, 132);
 }
 
+.comments {
+    width: 20rem;
+}
+
+.comment-Form {
+    width: 10rem;
+}
+
+.comment-flex-Horizontal {
+    display:flex;
+    align-items: top;
+}
+
+button.like {
+    background: none;
+    border: none;
+    color: black;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.like img {
+    width: 2rem;
+    height: 2rem;
+}
+
 .gallery {
     display: flex;
     flex-wrap: wrap;

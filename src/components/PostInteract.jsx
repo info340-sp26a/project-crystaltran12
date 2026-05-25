@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
 
+import { InteractionForm } from './InteractionForm.jsx';
+
 import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
 import INITIAL_COMMENTS from '../data/comments.json';
@@ -77,38 +79,6 @@ function PostContent(props) {
             <p>{post.caption}</p>
             <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>
             
-        </>
-    )
-}
-
-
-function InteractionForm(props) {
-    const { comments, postObj, addComment } = props;
-
-    const [inputtedText, setInputtedText] = useState('');
-
-    const handleChange = (event) => {
-        const value = event.target.value;
-        setInputtedText(value);
-    }
-
-    const handleSubmit = (event) => {
-        event.preventDefault();
-
-        addComment(postObj, inputtedText)
-        setInputtedText('');
-    }
-
-    return (
-        <>
-            <form onSubmit={handleSubmit} className="flex-Vertical">
-                <button>Comment</button>
-                <textarea type="comment" placeholder="Write a comment" onChange={handleChange} value={inputtedText}/>
-            </form>
-            <div className="comments">
-                <h3 className="bold">Comments</h3>
-                {comments}
-            </div>
         </>
     )
 }

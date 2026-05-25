@@ -1,9 +1,13 @@
 import { Canvas } from "./Canvas.jsx"
+import Navbar from "./Navbar.jsx"
 
 export function CanvasPage(props) {
     return (
-        <div>
-        	<Canvas rows={11} cols={11} size={30}/>
-        </div>
+        <>
+            <Navbar title="Canvas"/>
+            <div>
+                <Canvas rows={11} cols={11} size={30}/>
+            </div>
+        </>
     )
 }

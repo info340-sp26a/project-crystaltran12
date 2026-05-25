@@ -1,9 +1,9 @@
 import { Route, Routes, Navigate, Link } from 'react-router';
-import Navbar from './navbar.jsx';
+import Navbar from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
 import { ExplorePage } from './ExplorePage.jsx';
 import LoginPage from './LoginPage.jsx';
-import HeroBanner from './HeroBanner.jsx';
+import { HomePage } from './HomePage.jsx';
 import ProfilePage from './ProfilePage.jsx';
 import { CanvasPage } from './CanvasPage.jsx';
 import { UserDetail } from './UserDetail.jsx';
@@ -13,7 +13,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={ <Navigate to="/home" /> } />
-        <Route path="/home" element={ <HeroBanner /> } />
+        <Route path="/home" element={ <HomePage /> } />
         <Route path="/profile" element={ <ProfilePage /> } >
           <Route path=":userNameString" element={ <UserDetail/> } />
         </Route>

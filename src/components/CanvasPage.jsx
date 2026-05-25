@@ -6,7 +6,7 @@ export function CanvasPage(props) {
         <>
             <Navbar title="Canvas"/>
             <div>
-                <Canvas rows={11} cols={11} size={30}/>
+                <Canvas rows={11} cols={11} size={30} color={"#483135"}/>
             </div>
         </>
     )

@@ -27,12 +27,17 @@ export function Canvas(props) {
 		return PixelGrid(rows, cols);
 	});
 
-	const [color, setColor] = useState("black");
+	const [color, setColor] = useState(props.color);
 	const [click, setIsMouseDown] = useState(false);
 
 
 
 
+
+	
+	function colorChange(event) {
+    	setColor(event.target.value);
+  	}
 
 	function paint(r, c) {
 		setGrid(function (prev) {
@@ -57,6 +62,15 @@ export function Canvas(props) {
 			onMouseLeave={handleMouseUp} 
 			onMouseUp={handleMouseUp}
 		>
+
+		<div style={{ marginBottom: "10px" }}>
+        	<input
+         		type="color"
+        		value={color}
+				onChange={function (event) {
+           		colorChange(event);
+         	 }}/>
+     	</div>
 		
 		<div style={{
 			display: "grid",

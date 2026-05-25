@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { Accordion } from "react-bootstrap";
 
 export function RecentPosts(props) {
     let posts = props.posts;
@@ -14,10 +15,15 @@ export function RecentPosts(props) {
 
     return (
         <section>
-            <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
-            <div className="posts">
-                {postCards}
-            </div>
+            <Accordion>
+                <div className="flex-Horizontal">
+                    <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
+                    <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
+                </div>
+                <Accordion.Body className="posts">
+                    {postCards}
+                </Accordion.Body>
+            </Accordion>
         </section>
     );
 }

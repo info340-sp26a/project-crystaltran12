@@ -1,5 +1,5 @@
 [
-    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "src":"public/img/dino-pixel.png", "id":1},
+    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "src":"img/dino-pixel.png", "id":1},
     {"username":"janedoe", "title":"Falling Dino", "caption":"My second pixel art", "src":"img/dino-pixel.png", "id":2, "class":"right-rotate"},
     {"username":"janedoe", "title":"UpsideDown Dino", "caption":"My third pixel art", "src":"img/dino-pixel.png", "id":3, "class":"upsidedown-rotate"},
     {"username":"janedoe", "title":"Laying Dino", "caption":"My fourth pixel art", "src":"img/dino-pixel.png", "id":4, "class":"left-rotate"},

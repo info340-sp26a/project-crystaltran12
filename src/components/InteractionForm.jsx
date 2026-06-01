@@ -25,7 +25,7 @@ export function InteractionForm(props) {
 
     return (
         <>
-            <div className="comment-flex-Horizontal comment-Form">
+            <div className="comment-flex-Horizontal post-artifact">
 
                 <form onSubmit={handleSubmit} className="flex-Vertical">
                     <button>Comment</button>
@@ -34,7 +34,7 @@ export function InteractionForm(props) {
                 <button onClick={handleClick} className="like"><img src="../img/like.png"/>{likeState}</button>              
             </div>
             
-            <Accordion className="comments">
+            <Accordion className="post-artifact">
                 <div className="flex-Horizontal">
                     <h3 className="bold">Comments</h3>
                     <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>

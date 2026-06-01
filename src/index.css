@@ -107,13 +107,24 @@ nav a {
 }
 
 .pannel {
-    display: flex;
-    align-items: center;
-    justify-content: left;
+    justify-items: center;
     background-color:rgb(244, 214, 237);
-    border-radius: 10px;
-    color: rgb(192, 114, 161);
-    padding-left: 1em;
+    border-radius: 2rem;
+    color: rgb(171, 65, 128);
+    border-style: solid;
+    border-width: 0.1rem;
+    border-color: #A3466E;
+    width: 20rem;
+}
+
+.pannel p {
+    margin: 0.05rem;
+    word-wrap: break-word;
+}
+
+.pannel h2 {
+    margin: 0.1rem;
+    word-wrap: normal;
 }
 
 .small-profile {
@@ -144,22 +155,35 @@ nav a {
 }
 
 .post {
-    margin: 2em
+    display: block;
+    margin: 1.5rem;
 }
 
 .post img {
     image-rendering: pixelated;
-    width: 10rem;
-    height: 10rem;
+    width: 16.5rem;
+    height: 16.5rem;
     object-fit:cover;
+    margin: 1.5rem;
+    display: block;
+}
+
+.post-content {
+    display: block;
+    border-style: solid;
+    border-width: 0.1rem;
+    border-color:rgb(192, 114, 161);
+    border-radius: 2rem;
+    background-color: rgba(250, 235, 215, 0.5);
+    padding: 1rem;
 }
 
 footer {
-        padding: 0rem;
-        padding-bottom: 0.6rem;
-        backdrop-filter: brightness(100%) blur(0px) contrast(100%);
-        color: #A3466E;
-    }
+    padding: 0rem;
+    padding-bottom: 0.6rem;
+    backdrop-filter: brightness(100%) blur(0px) contrast(100%);
+    color: #A3466E;
+}
 
 .cover-section {
     position: relative;
@@ -259,6 +283,7 @@ input, textarea {
 .accordion button {
     background: none;
     border: none;
+    padding: 0.05rem;
     transform: rotate(180deg);
 }
 
@@ -266,12 +291,11 @@ input, textarea {
     background-color:rgb(121, 168, 132);
 }
 
-.comments {
+.post-artifact {
     width: 20rem;
-}
-
-.comment-Form {
-    width: 10rem;
+    justify-items: center;
+    justify-content: center;
+    align-items: center;
 }
 
 .comment-flex-Horizontal {
@@ -285,11 +309,33 @@ button.like {
     color: black;
     font-size: 1.5rem;
     font-weight: bold;
+    padding:0;
+}
+
+button.like:hover {
+    background-color:rgb(121, 168, 132);
 }
 
 .like img {
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.word-wrap {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.tag {
+    display: block;
+    border-style: solid;
+    border-width: 0.1rem;
+    border-radius: 5rem;
+    padding: 0.25rem;
+    margin: 1rem;
+    background-color:rgb(244, 214, 237);
+    color: rgb(171, 65, 128);
+    border-color: #A3466E;
 }
 
 .gallery {

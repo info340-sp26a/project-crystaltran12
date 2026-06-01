@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
+import { Accordion } from "react-bootstrap";
 
 import { InteractionForm } from './InteractionForm.jsx';
 
@@ -22,63 +23,46 @@ export function PostInteract(props) {
         setCommentStateArray([...commentStateArray, newComment]);
     }
 
-    const userPostsArr = DEFAULT_USERS.map((userObj) => {
-        let postElemArr = INITIAL_POSTS.map((postObj) => {
-            if(postObj.username == userObj.username) {
-                const commentElemArr = commentStateArray.filter(commentObj => commentObj.postID == postObj.id).map(commentObj => {
-                    return(
-                        <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
-                            <p className="bold">{"@" + commentObj.username}</p>
-                            <p>{": " + commentObj.text}</p>
-                        </div>
-                    )
-                })
-                return(
-                    <div className="post" key={postObj.id}>
-                        <PostContent post={postObj}/>
-                        <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment}/>
-                    </div>
-                )
-            }
-        })
-        return (
-            <section key={userObj.username}>
-                <PostHeader name={userObj.name} username={userObj.username} profile={userObj.profilePic} />
-                <div className="posts">
-                    {postElemArr}
+    const postElemArr = INITIAL_POSTS.map((postObj) => {
+        const commentElemArr = commentStateArray.filter((commentObj) => {
+            return commentObj.postID == postObj.id
+        }).map((commentObj) => {
+            return(
+                <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
+                    <p className="bold">{"@"+commentObj.username}</p>
+                    <p className="word-wrap">{": "+commentObj.text}</p>
                 </div>
-            </section>
+            )
+        })
+        const tagElemArr = postObj.tag.map((tag) => {
+            return(<div className="tag">{tag}</div>)
+        })
+        return(
+            <div className="post" key={postObj.id}>
+                <PostContent post={postObj} tags={tagElemArr}/>
+                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment}/>
+            </div>
         )
     })
 
     return (
-        <>
-            {userPostsArr}
-        </>
-    )
-}
-
-function PostHeader(props) {
-    const {name, username, profile} = props;
-    return(
-        <div className="pannel">
-            <img src={profile} alt={"Profile picture of "+name} className="small-profile"/>
-            <div className="username">
-                <h2>{name}</h2>
-                <NavLink to={"/profile/"+username}>{"@"+username}</NavLink>
-            </div>
+        <div className="posts">
+            {postElemArr}
         </div>
     )
 }
 
 function PostContent(props) {
-    const {post} = props
+    const {post, tags} = props
     return (
-        <>
-            <h2 className="bold">{post.title}</h2>
-            <p>{post.caption}</p>
-            <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>
-            
-        </>
+        <div className="post-content">
+            <div className="pannel">
+                <h2 className="bold word-wrap">{post.title}</h2>
+                <p className="word-wrap">{post.caption}</p>
+                <p><NavLink to={"/profile/"+post.username}>{"@"+post.username}</NavLink></p>
+            </div>
+            <p className="flex-Horizontal bold">Tags: {tags}</p> 
+            <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>          
+        </div>
     )
 }

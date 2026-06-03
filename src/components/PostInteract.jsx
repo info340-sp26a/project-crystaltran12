@@ -26,7 +26,7 @@ export function PostInteract(props) {
 
             setCommentStateArray(dataArray);
         })
-    })
+    }, [])
     
     function addComment(postObj, text) {
         const newComment = {
@@ -53,7 +53,7 @@ export function PostInteract(props) {
             )
         })
         const tagElemArr = postObj.tag.map((tag) => {
-            return(<div className="tag">{tag}</div>)
+            return(<p className="tag" key={tag}>{tag}</p>)
         })
         return(
             <div className="post" key={postObj.id}>
@@ -79,7 +79,7 @@ function PostContent(props) {
                 <p className="word-wrap">{post.caption}</p>
                 <p><NavLink to={"/profile/"+post.username}>{"@"+post.username}</NavLink></p>
             </div>
-            <p className="flex-Horizontal bold">Tags: {tags}</p> 
+            <div className="flex-Horizontal bold">Tags: {tags}</div> 
             <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>          
         </div>
     )

@@ -1,7 +1,7 @@
 import { NavLink } from "react-router";
 import { Accordion } from "react-bootstrap";
 
-export function RecentPosts(props) {
+function RecentPosts(props) {
     let posts = props.posts;
 
     let postCards = posts.map(function(post) {
@@ -27,3 +27,5 @@ export function RecentPosts(props) {
         </section>
     );
 }
+
+export default RecentPosts;

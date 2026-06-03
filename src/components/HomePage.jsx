@@ -1,6 +1,6 @@
 import HeroBanner from './HeroBanner.jsx'
 import Navbar from './Navbar.jsx'
-import { RecentPosts } from './RecentPosts.jsx'
+import RecentPosts from './RecentPosts.jsx'
 import { CommunityGallery } from './CommunityGallery.jsx'
 import DEFAULT_POSTS from '../data/posts.json'
 

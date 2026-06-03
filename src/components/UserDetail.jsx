@@ -1,6 +1,7 @@
 import { useParams, NavLink } from "react-router";
 import _ from "lodash";
 import { Accordion } from "react-bootstrap";
+import RecentPosts from './RecentPosts.jsx';
 
 import DEFAULT_USERS from '../data/users.json';
 import DEFAULT_POSTS from '../data/posts.json';
@@ -65,29 +66,32 @@ function AboutMe(props) {
     );
 }
 
-function RecentPosts(props) {
-    let posts = props.posts
 
-    let postCards = posts.map(function(post) {
-        return (
-            <div key={post.id} className="post">
-                <img src={"../"+post.src} alt={post.caption} className={post.class} />
-                <p>{post.title}</p>
-            </div>
-        );
-    });
 
-    return (
-        <section>
-            <Accordion>
-                <div className="flex-Horizontal">
-                   <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
-                   <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
-                </div>
-                <Accordion.Body className="posts">
-                    {postCards}
-                </Accordion.Body>                
-            </Accordion>
-        </section>
-    );
-}
+
+// function RecentPosts(props) {
+//     let posts = props.posts
+
+//     let postCards = posts.map(function(post) {
+//         return (
+//             <div key={post.id} className="post">
+//                 <img src={"../"+post.src} alt={post.caption} className={post.class} />
+//                 <p>{post.title}</p>
+//             </div>
+//         );
+//     });
+
+//     return (
+//         <section>
+//             <Accordion>
+//                 <div className="flex-Horizontal">
+//                    <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
+//                    <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
+//                 </div>
+//                 <Accordion.Body className="posts">
+//                     {postCards}
+//                 </Accordion.Body>                
+//             </Accordion>
+//         </section>
+//     );
+// }

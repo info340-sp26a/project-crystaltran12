@@ -11,6 +11,7 @@ import INITIAL_POSTS from '../data/posts.json';
 export function PostInteract(props) {
 
     const [commentStateArray, setCommentStateArray] = useState([]);
+    const [tagFilterState, setTagFilterState] = useState('');
     
     useEffect(() => {
         const db = getDatabase();
@@ -41,7 +42,21 @@ export function PostInteract(props) {
         firebasePush(commentRef, newComment);
     }
 
-    const postElemArr = INITIAL_POSTS.map((postObj) => {
+    const displayedData = INITIAL_POSTS.filter((post) => {
+    if (tagFilterState === "") {
+        return post;
+    }
+    return post.tag.includes(tagFilterState);
+    })
+
+    const tagOptions = new Set();
+    for (const postObj of INITIAL_POSTS) {
+        for (const tag of postObj.tag) {
+            tagOptions.add(tag);
+        }
+    }
+
+    const postElemArr = displayedData.map((postObj) => {
         const commentElemArr = commentStateArray.filter((commentObj) => {
             return commentObj.postID == postObj.id
         }).map((commentObj) => {
@@ -64,9 +79,13 @@ export function PostInteract(props) {
     })
 
     return (
-        <div className="posts">
-            {postElemArr}
-        </div>
+        <>
+            <TagFilterForm tagFilterState={tagFilterState} setTagFilterState={setTagFilterState} tagOptions={tagOptions}/>
+            <div className="posts">
+                {postElemArr}
+            </div>        
+        </>
+
     )
 }
 
@@ -81,6 +100,35 @@ function PostContent(props) {
             </div>
             <div className="flex-Horizontal bold">Tags: {tags}</div> 
             <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>          
+        </div>
+    )
+}
+
+function TagFilterForm(props) {
+    const { tagFilterState, setTagFilterState, tagOptions} = props;
+
+
+    const handleFilterChange = (event) => {
+        const whichChange = event.target.value;
+        setTagFilterState(whichChange);
+    }
+
+    const optionElems = [...tagOptions].map((tag) => {
+        return <option key={tag} value={tag}>{tag}</option>
+    })
+
+    const handleClick = (event) => {
+        event.preventDefault();
+        applyFilter(tagFilterState);
+    }
+
+    return (
+        <div className="flex-Horizontal">
+            <p className="bold">Fliter Tags:</p>
+            <select id="tagSelect" value={tagFilterState} onChange={handleFilterChange}>
+                <option value="">Select</option>
+                {optionElems}
+            </select>
         </div>
     )
 }

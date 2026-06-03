@@ -1,17 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router';
 import { Accordion } from "react-bootstrap";
+import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } from 'firebase/database';
 
 import { InteractionForm } from './InteractionForm.jsx';
 
 import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
-import INITIAL_COMMENTS from '../data/comments.json';
 
 export function PostInteract(props) {
 
-    const [commentStateArray, setCommentStateArray] = useState(INITIAL_COMMENTS);
+    const [commentStateArray, setCommentStateArray] = useState([]);
+    
+    useEffect(() => {
+        const db = getDatabase();
+        const commentRef = ref(db, "comments");
 
+        onValue(commentRef, (snapshot) => {
+            const data = snapshot.val();
+            const dataKeys = Object.keys(data);
+            const dataArray = dataKeys.map((key) => {
+                const transformed = data[key];
+                return transformed;
+            })
+
+            setCommentStateArray(dataArray);
+        })
+    })
+    
     function addComment(postObj, text) {
         const newComment = {
             postID: postObj.id,
@@ -20,7 +36,9 @@ export function PostInteract(props) {
             text: text
         }
 
-        setCommentStateArray([...commentStateArray, newComment]);
+        const db = getDatabase();
+        const commentRef = ref(db, "comments");
+        firebasePush(commentRef, newComment);
     }
 
     const postElemArr = INITIAL_POSTS.map((postObj) => {

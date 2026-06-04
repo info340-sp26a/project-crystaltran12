@@ -62,7 +62,7 @@ export function PostInteract(props) {
         }).map((commentObj) => {
             return(
                 <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
-                    <p className="bold">{"@"+commentObj.username}</p>
+                    <p className="bold"><NavLink to={"/profile/"+commentObj.username}>{"@"+commentObj.username}</NavLink></p>
                     <p className="word-wrap">{": "+commentObj.text}</p>
                 </div>
             )

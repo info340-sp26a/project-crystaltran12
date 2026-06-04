@@ -291,6 +291,40 @@ input, textarea {
     background-color:rgb(121, 168, 132);
 }
 
+.dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-menu {
+    display: none;
+    z-index: 999;
+    padding-left: 5rem;
+}
+
+.dropdown-menu.show {
+    display:flex;
+    flex-direction:column;
+}
+
+.dropdown button {
+    background-color: transparent;
+    color: black;
+    border-style: none;
+}
+
+.dropdown-item {
+    color: black;
+    text-decoration: none;
+    border-style: dashed;
+    border-width: 0.1rem;
+    border-color: rgb(196, 164, 164);
+    border-radius: 0.4rem;
+    margin:0;
+    padding: 0.5rem;
+    background-color: white;
+}
+
 .post-artifact {
     width: 20rem;
     justify-items: center;

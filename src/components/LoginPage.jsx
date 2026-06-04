@@ -1,6 +1,20 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { getAuth } from "firebase/auth";
+
 import Navbar from "./Navbar";
 export default function LoginPage() {
   return (
+    const [loginEmail, setLoginEmail] = useState("");
+const [loginPassword, setLoginPassword] = useState("");
+const [signupUsername, setSignupUsername] = useState("");
+const [signupEmail, setSignupEmail] = useState("");
+const [signupPassword, setSignupPassword] = useState("");
+const [avatar, setAvatar] = useState("/img/profile_pic.png");
+const [message, setMessage] = useState("");
+
+const navigate = useNavigate();
+const auth = getAuth();
     <>
       <Navbar title="Log In"/>
       <main className="auth-container">

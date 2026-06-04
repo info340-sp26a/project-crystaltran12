@@ -3,6 +3,8 @@ import { useNavigate } from "react-router";
 import { getAuth } from "firebase/auth";
 import { signInWithEmailAndPassword } from "firebase/auth";
 
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
+
 import Navbar from "./Navbar";
 export default function LoginPage() {
   return (
@@ -87,3 +89,23 @@ const handleLogin = (event) => {
       setMessage(error.message);
     });
 };
+
+const handleSignUp = (event) => {
+  event.preventDefault();
+
+  createUserWithEmailAndPassword(auth, signupEmail, signupPassword)
+    .then((userCredential) => {
+      return updateProfile(userCredential.user, {
+        displayName: signupUsername,
+        photoURL: avatar
+      });
+    })
+    .then(() => {
+      setMessage("Account created successfully.");
+      navigate("/profile");
+    })
+    .catch((error) => {
+      setMessage(error.message);
+    });
+};
+<form onSubmit={handleSignUp}></form>

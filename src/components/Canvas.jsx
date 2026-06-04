@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { getDatabase, ref as firebaseRef, push as firebasePush } from 'firebase/database';
 
 export function Canvas(props) {
 	const rows = props.rows;
@@ -51,7 +53,7 @@ export function Canvas(props) {
 					if (rowSelect === r && colorSelect === c) {
 						return color;
 					} else {
-						return cell;
+						return cell; 
 					}
 				});
 			});
@@ -75,7 +77,36 @@ export function Canvas(props) {
 		link.download = "canvas.png";
 		link.href = canvas.toDataURL("image/png");
 		link.click();
+		return link;
  	}
+
+
+	const uploadImage = async (link) => {
+		const storage = getStorage();
+		const imageRef = storageRef(storage, "posts/art.png");
+
+		await uploadBytes(imageRef, link);
+		const url = await getDownloadURL(imageRef); // pass to 'url' in post function
+
+	}
+	
+	const post = (username, title, caption, url) => {
+		const newPost = {
+			"username": username,
+			"title": title,
+			"caption": caption,
+			"src": url
+		}
+		const db = getDatabase();
+
+		const allPostsRef = firebaseRef(db, "posts")
+		firebasePush(allPostsRef, newPost);
+	}
+
+
+
+
+
 
 
 
@@ -112,6 +143,13 @@ export function Canvas(props) {
 					Clear Canvas
 				</button>
 
+				<button className="hero-btn"
+					onClick={function () {
+						uploadImage(exportImage);
+					}}>
+
+					Post Artwork
+				</button>
 			</div>
 
 

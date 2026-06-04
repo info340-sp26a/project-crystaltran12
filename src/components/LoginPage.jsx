@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { getAuth } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 import Navbar from "./Navbar";
 export default function LoginPage() {
@@ -74,3 +75,15 @@ const auth = getAuth();
     </>
   );
 }
+const handleLogin = (event) => {
+  event.preventDefault();
+
+  signInWithEmailAndPassword(auth, loginEmail, loginPassword)
+    .then(() => {
+      setMessage("Logged in successfully.");
+      navigate("/profile");
+    })
+    .catch((error) => {
+      setMessage(error.message);
+    });
+};

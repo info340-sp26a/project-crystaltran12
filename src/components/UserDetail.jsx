@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, NavLink } from "react-router";
 import _ from "lodash";
 import { Accordion } from "react-bootstrap";
@@ -48,16 +49,25 @@ function ProfileHeader(props) {
 
 function AboutMe(props) {
     let user = props.user
+    const [editing, setEditing] = useState(false);
+    const [bio, setBio] = useState(user.bio);
 
     return (
         <section className="about-me">
             <Accordion>
                 <div className="flex-Horizontal">
                     <h2 className="bold">About Me</h2>
+                    <button className="btn-btn" onClick={() => setEditing(!editing)}>
+                        {editing ? "Save" : "Edit"}
+                    </button>
                     <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
                 </div>
                 <Accordion.Body>
-                    <p>{user.bio}</p>
+                    {editing ? (
+                        <textarea value={bio} onChange={(e) => setBio(e.target.value)} rows={4} />
+                    ) : (
+                        <p>{bio}</p>
+                    )}
                     <p>{user.location}</p>
                     <p>Joined {user.joined}</p>  
                 </Accordion.Body>

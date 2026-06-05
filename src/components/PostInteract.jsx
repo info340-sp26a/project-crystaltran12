@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router';
-import { Accordion } from "react-bootstrap";
+import { Accordion, Modal } from "react-bootstrap";
 import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } from 'firebase/database';
 
 import { InteractionForm } from './InteractionForm.jsx';
+import { TagFilterForm } from './TagFilterForm.jsx';
+import { ReportComment } from "./ReportComment";
 
 import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
@@ -12,6 +14,7 @@ export function PostInteract(props) {
 
     const [commentStateArray, setCommentStateArray] = useState([]);
     const [tagFilterState, setTagFilterState] = useState('');
+    const [showReport, setShowReport] = useState(false);
     
     useEffect(() => {
         const db = getDatabase();
@@ -64,6 +67,7 @@ export function PostInteract(props) {
                 <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
                     <p className="bold"><NavLink to={"/profile/"+commentObj.username}>{"@"+commentObj.username}</NavLink></p>
                     <p className="word-wrap">{": "+commentObj.text}</p>
+                    <ReportComment showReport={showReport} setShowReport={setShowReport}/>
                 </div>
             )
         })
@@ -83,7 +87,7 @@ export function PostInteract(props) {
             <TagFilterForm tagFilterState={tagFilterState} setTagFilterState={setTagFilterState} tagOptions={tagOptions}/>
             <div className="posts">
                 {postElemArr}
-            </div>        
+            </div>
         </>
 
     )
@@ -100,35 +104,6 @@ function PostContent(props) {
             </div>
             <div className="flex-Horizontal bold">Tags: {tags}</div> 
             <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>          
-        </div>
-    )
-}
-
-function TagFilterForm(props) {
-    const { tagFilterState, setTagFilterState, tagOptions} = props;
-
-
-    const handleFilterChange = (event) => {
-        const whichChange = event.target.value;
-        setTagFilterState(whichChange);
-    }
-
-    const optionElems = [...tagOptions].map((tag) => {
-        return <option key={tag} value={tag}>{tag}</option>
-    })
-
-    const handleClick = (event) => {
-        event.preventDefault();
-        applyFilter(tagFilterState);
-    }
-
-    return (
-        <div className="flex-Horizontal">
-            <p className="bold">Fliter Tags:</p>
-            <select id="tagSelect" value={tagFilterState} onChange={handleFilterChange}>
-                <option value="">Select</option>
-                {optionElems}
-            </select>
         </div>
     )
 }

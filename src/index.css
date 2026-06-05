@@ -291,6 +291,11 @@ input, textarea {
     background-color:rgb(121, 168, 132);
 }
 
+.accordion .report-button {
+    transform: none;
+    color:#A3466E;
+}
+
 .dropdown {
     display: flex;
     flex-direction: column;
@@ -323,6 +328,47 @@ input, textarea {
     margin:0;
     padding: 0.5rem;
     background-color: white;
+}
+
+.modal {
+  display: flex;
+  inset: 0;
+  position: fixed;
+  justify-items: center;
+  align-content: center;
+  background-color:rgba(163, 70, 110, 0.3);
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 2rem;
+  justify-items: center;
+  font-size: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  padding: 1rem;
+  border-bottom: 0.1rem solid #656363;
+  align-items: center;
+}
+
+.modal-header button {
+    font-size: 3rem;
+    padding: 0 0.75rem;
+}
+
+.modal-title {
+  font-size: 2rem;
+  justify-self: center;
+}
+
+.modal-body {
+  padding: 2rem;
+  display: flex;
+  align-items: top;
+  gap: 2.5rem;
 }
 
 .post-artifact {

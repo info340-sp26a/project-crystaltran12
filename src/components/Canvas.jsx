@@ -1,6 +1,9 @@
 import React, { useState } from "react";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 import { getDatabase, ref as firebaseRef, push as firebasePush } from 'firebase/database';
+import { getApp } from 'firebase/app';
+
+
 
 export function Canvas(props) {
 	const rows = props.rows;
@@ -73,37 +76,49 @@ export function Canvas(props) {
 			}
 		}
 		
-		const link = document.createElement("a");
-		link.download = "canvas.png";
-		link.href = canvas.toDataURL("image/png");
-		link.click();
-		return link;
+		const imageFile = document.createElement("a");
+		imageFile.download = "canvas.png";
+		imageFile.href = canvas.toDataURL("image/png");
+		imageFile.click();
+		return canvas;
  	}
 
 
-	const uploadImage = async (link) => {
-		const storage = getStorage();
-		const imageRef = storageRef(storage, "posts/art.png");
+	const uploadImage = async (username, title, caption) => {
+		const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
+		// const imageRef = storageRef(storage, "group-ab7/posts/"+username+"_"+Date.now()+".png");
+		const imageRef = storageRef(storage, "group-ab7/posts/test.png");
 
-		await uploadBytes(imageRef, link);
-		const url = await getDownloadURL(imageRef); // pass to 'url' in post function
+		// deleteObject(imageRef);
+		exportImage().toBlob(async function (blob) {
+			await uploadBytes(imageRef, blob)
+		}, "image/png");
+		
 
-	}
-	
-	const post = (username, title, caption, url) => {
+		const url = await getDownloadURL(imageRef);
+
+		/*
 		const newPost = {
 			"username": username,
+			"key": username+Date.now(),
 			"title": title,
 			"caption": caption,
+			"src": url
+		}
+		*/
+		const newPost = {
+			"username": "janedoe",
+			"key": "janedoe_"+Date.now(),
+			"title": "title",
+			"caption": "caption",
 			"src": url
 		}
 		const db = getDatabase();
 
 		const allPostsRef = firebaseRef(db, "posts")
 		firebasePush(allPostsRef, newPost);
+		clearCanvas();
 	}
-
-
 
 
 
@@ -145,7 +160,7 @@ export function Canvas(props) {
 
 				<button className="hero-btn"
 					onClick={function () {
-						uploadImage(exportImage);
+						uploadImage();
 					}}>
 
 					Post Artwork

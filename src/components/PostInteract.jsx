@@ -14,7 +14,6 @@ export function PostInteract(props) {
 
     const [commentStateArray, setCommentStateArray] = useState([]);
     const [tagFilterState, setTagFilterState] = useState('');
-    const [showReport, setShowReport] = useState(false);
     
     useEffect(() => {
         const db = getDatabase();
@@ -24,8 +23,7 @@ export function PostInteract(props) {
             const data = snapshot.val();
             const dataKeys = Object.keys(data);
             const dataArray = dataKeys.map((key) => {
-                const transformed = data[key];
-                return transformed;
+                return { firebaseKey: key, ...data[key]}
             })
 
             setCommentStateArray(dataArray);
@@ -64,10 +62,10 @@ export function PostInteract(props) {
             return commentObj.postID == postObj.id
         }).map((commentObj) => {
             return(
-                <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
+                <div className="comment-flex-Horizontal" key={commentObj.firebaseKey}>
                     <p className="bold"><NavLink to={"/profile/"+commentObj.username}>{"@"+commentObj.username}</NavLink></p>
                     <p className="word-wrap">{": "+commentObj.text}</p>
-                    <ReportComment showReport={showReport} setShowReport={setShowReport} commentID={commentObj.timestamp}/>
+                    <ReportComment comment={commentObj}/>
                 </div>
             )
         })

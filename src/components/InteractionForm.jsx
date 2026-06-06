@@ -17,8 +17,12 @@ export function InteractionForm(props) {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        if (badWords.includes(inputtedText.toLowerCase())) {
-        console.warn('Watch your mouth.')
+        const containsBadWord = badWords.some((word) => {
+            return inputtedText.toLowerCase().includes(word)
+        });
+
+
+        if (containsBadWord) {
             setShowWarning(true);
         } else {
             addComment(postObj, inputtedText)            

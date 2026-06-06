@@ -67,7 +67,7 @@ export function PostInteract(props) {
                 <div className="comment-flex-Horizontal" key={commentObj.timestamp}>
                     <p className="bold"><NavLink to={"/profile/"+commentObj.username}>{"@"+commentObj.username}</NavLink></p>
                     <p className="word-wrap">{": "+commentObj.text}</p>
-                    <ReportComment showReport={showReport} setShowReport={setShowReport}/>
+                    <ReportComment showReport={showReport} setShowReport={setShowReport} commentID={commentObj.timestamp}/>
                 </div>
             )
         })

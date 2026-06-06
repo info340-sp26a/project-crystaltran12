@@ -3,7 +3,7 @@ import { Button, Modal } from "react-bootstrap";
 import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } from 'firebase/database';
 
 export function ReportComment(props) {
-    const {showReport, setShowReport} = props;
+    const {showReport, setShowReport, commentID} = props;
     const [reportType, setReportType] = useState('');
     const [inputtedText, setInputtedText] = useState('');
 
@@ -17,7 +17,9 @@ export function ReportComment(props) {
     
     const handleSubmit = (event) => {
         event.preventDefault();
+        makeReport(commentID, reportType, inputtedText);
         setInputtedText('');
+        setReportType('');
         setShowReport(false);
     }
 
@@ -28,6 +30,19 @@ export function ReportComment(props) {
     const handleTextChange = (event) => {
         const value = event.target.value;
         setInputtedText(value);
+    }
+
+    function makeReport(commentID, type, text) {
+        const newReport = {
+            commentID: commentID,
+            type: type,
+            text: text,
+            timestamp: Date.now()
+        }
+
+        const db = getDatabase();
+        const reportRef = ref(db, "reports");
+        firebasePush(reportRef, newReport);
     }
 
     return(

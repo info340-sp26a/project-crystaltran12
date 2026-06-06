@@ -3,7 +3,7 @@ import { Button, Modal } from "react-bootstrap";
 import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } from 'firebase/database';
 
 export function ReportComment(props) {
-    const {comment} = props;
+    const { comment, reporter } = props;
 
     const [showReport, setShowReport] = useState(false);
     const [reportType, setReportType] = useState('');
@@ -38,6 +38,8 @@ export function ReportComment(props) {
         const newReport = {
             commentID: comment.firebaseKey,
             commentText: comment.text,
+            commenter: comment.username,
+            reporter: reporter,
             type: type,
             description: text,
             timestamp: Date.now()

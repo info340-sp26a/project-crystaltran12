@@ -11,7 +11,7 @@ import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
 
 export function PostInteract(props) {
-
+    const { currentUser } = props;
     const [commentStateArray, setCommentStateArray] = useState([]);
     const [tagFilterState, setTagFilterState] = useState('');
     
@@ -33,7 +33,7 @@ export function PostInteract(props) {
     function addComment(postObj, text) {
         const newComment = {
             postID: postObj.id,
-            username: "janedoe",
+            username: currentUser,
             timestamp: Date.now(),
             text: text
         }
@@ -65,7 +65,7 @@ export function PostInteract(props) {
                 <div className="comment-flex-Horizontal" key={commentObj.firebaseKey}>
                     <p className="bold"><NavLink to={"/profile/"+commentObj.username}>{"@"+commentObj.username}</NavLink></p>
                     <p className="word-wrap">{": "+commentObj.text}</p>
-                    <ReportComment comment={commentObj}/>
+                    <ReportComment comment={commentObj} reporter={currentUser}/>
                 </div>
             )
         })
@@ -75,7 +75,7 @@ export function PostInteract(props) {
         return(
             <div className="post" key={postObj.id}>
                 <PostContent post={postObj} tags={tagElemArr}/>
-                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment}/>
+                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser}/>
             </div>
         )
     })

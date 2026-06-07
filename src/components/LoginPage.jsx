@@ -6,7 +6,15 @@ import {
   signInWithEmailAndPassword,
   updateProfile
 } from "firebase/auth";
-import { getDatabase, ref, set, get } from "firebase/database";
+import {
+  getDatabase,
+  ref,
+  set,
+  get,
+  query,
+  orderByChild,
+  equalTo
+} from "firebase/database";
 
 import Navbar from "./Navbar";
 
@@ -36,10 +44,8 @@ export default function LoginPage({ setCurrentUser }) {
         return get(userRef).then((snapshot) => {
           if (snapshot.exists()) {
             const userData = snapshot.val();
-
             setCurrentUser(userData.username);
             setMessage("Logged in successfully.");
-
             navigate("/profile/" + userData.username);
           } else {
             setMessage("No profile found for this account.");
@@ -47,48 +53,56 @@ export default function LoginPage({ setCurrentUser }) {
         });
       })
       .catch((error) => {
-        if (
-          error.code === "auth/user-not-found" ||
-          error.code === "auth/invalid-credential"
-        ) {
-          setMessage("No account found. Please create an account.");
-          setShowSignUp(true);
-        } else {
-          setMessage(error.message);
-        }
+        setMessage("No account found. Please create an account.");
+        setShowSignUp(true);
       });
   };
 
   const handleSignUp = (event) => {
     event.preventDefault();
 
-    createUserWithEmailAndPassword(auth, signupEmail, signupPassword)
-      .then((userCredential) => {
-        const user = userCredential.user;
+    const usersRef = ref(db, "users");
+    const usernameQuery = query(
+      usersRef,
+      orderByChild("username"),
+      equalTo(signupUsername)
+    );
 
-        const userObj = {
-          uid: user.uid,
-          name: signupUsername,
-          username: signupUsername,
-          email: signupEmail,
-          avatar: avatar
-        };
+    get(usernameQuery)
+      .then((snapshot) => {
+        if (snapshot.exists()) {
+          setMessage("That username is already taken.");
+          return;
+        }
 
-        return updateProfile(user, {
-          displayName: signupUsername,
-          photoURL: avatar
-        }).then(() => {
-          const userRef = ref(db, "users/" + user.uid);
+        return createUserWithEmailAndPassword(
+          auth,
+          signupEmail,
+          signupPassword
+        ).then((userCredential) => {
+          const user = userCredential.user;
 
-          return set(userRef, userObj).then(() => {
-            setCurrentUser(userObj.username);
-            return userObj;
+          const userObj = {
+            uid: user.uid,
+            name: signupUsername,
+            username: signupUsername,
+            email: signupEmail,
+            avatar: avatar
+          };
+
+          return updateProfile(user, {
+            displayName: signupUsername,
+            photoURL: avatar
+          }).then(() => {
+            const userRef = ref(db, "users/" + user.uid);
+
+            return set(userRef, userObj).then(() => {
+              setCurrentUser(userObj.username);
+              setMessage("Account created successfully.");
+              navigate("/profile/" + userObj.username);
+            });
           });
         });
-      })
-      .then((userObj) => {
-        setMessage("Account created successfully.");
-        navigate("/profile/" + userObj.username);
       })
       .catch((error) => {
         setMessage(error.message);
@@ -99,32 +113,34 @@ export default function LoginPage({ setCurrentUser }) {
     <>
       <Navbar title="Log In" />
 
-      <main className="auth-container">
-        <section className="auth-box">
-          <h2>Login</h2>
+      <main className="auth-container single-auth-container">
+        {!showSignUp && (
+          <section className="auth-box">
+            <h2>Login</h2>
 
-          <form onSubmit={handleLogin}>
-            <label htmlFor="login-email">Email</label>
-            <input
-              id="login-email"
-              type="email"
-              value={loginEmail}
-              onChange={(event) => setLoginEmail(event.target.value)}
-              placeholder="Enter your email"
-            />
+            <form onSubmit={handleLogin}>
+              <label htmlFor="login-email">Email</label>
+              <input
+                id="login-email"
+                type="email"
+                value={loginEmail}
+                onChange={(event) => setLoginEmail(event.target.value)}
+                placeholder="Enter your email"
+              />
 
-            <label htmlFor="login-password">Password</label>
-            <input
-              id="login-password"
-              type="password"
-              value={loginPassword}
-              onChange={(event) => setLoginPassword(event.target.value)}
-              placeholder="Enter your password"
-            />
+              <label htmlFor="login-password">Password</label>
+              <input
+                id="login-password"
+                type="password"
+                value={loginPassword}
+                onChange={(event) => setLoginPassword(event.target.value)}
+                placeholder="Enter your password"
+              />
 
-            <button type="submit">Login</button>
-          </form>
-        </section>
+              <button type="submit">Login</button>
+            </form>
+          </section>
+        )}
 
         {showSignUp && (
           <section className="auth-box">
@@ -164,15 +180,9 @@ export default function LoginPage({ setCurrentUser }) {
                 value={avatar}
                 onChange={(event) => setAvatar(event.target.value)}
               >
-                <option value="/img/profile_pic.png">
-                  Default profile
-                </option>
-                <option value="/img/dino-pixel.png">
-                  Dino
-                </option>
-                <option value="/img/lucky-block.png">
-                  Lucky block
-                </option>
+                <option value="/img/profile_pic.png">Default profile</option>
+                <option value="/img/dino-pixel.png">Dino</option>
+                <option value="/img/lucky-block.png">Lucky block</option>
               </select>
 
               <button type="submit">Create Account</button>

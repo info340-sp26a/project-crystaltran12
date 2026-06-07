@@ -27,8 +27,8 @@ export default function LoginPage({ setCurrentUser }) {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [avatar, setAvatar] = useState("/img/profile_pic.png");
-  const [bio, setBio] = useState("");
-  const [location, setLocation] = useState("");
+  const [bio, setBio] = useState("No Bio Yet");
+  const [location, setLocation] = useState("No location set");
 
   const [message, setMessage] = useState("");
   const [showSignUp, setShowSignUp] = useState(false);

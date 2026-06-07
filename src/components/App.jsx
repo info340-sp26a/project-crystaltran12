@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Route, Routes, Navigate, Link } from 'react-router';
 import Navbar from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
@@ -7,7 +8,10 @@ import { HomePage } from './HomePage.jsx';
 import ProfilePage from './ProfilePage.jsx';
 import { CanvasPage } from './CanvasPage.jsx';
 import { UserDetail } from './UserDetail.jsx';
+
 function App() {
+  const [currentUser, setCurrentUser] = useState('janedoe');
+
   return (
     <>
       <Routes>
@@ -16,7 +20,7 @@ function App() {
         <Route path="/profile" element={ <ProfilePage /> } >
           <Route path=":userNameString" element={ <UserDetail/> } />
         </Route>
-        <Route path="/explore" element={ <ExplorePage /> } />
+        <Route path="/explore" element={ <ExplorePage currentUser={currentUser}/> } />
         <Route path="/login" element={ <LoginPage /> } />
         <Route path="/canvas" element={ <CanvasPage /> } />
         <Route path="*" element={ <Navigate to="/home" /> } />

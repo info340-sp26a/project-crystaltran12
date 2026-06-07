@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, NavLink } from "react-router";
 import _ from "lodash";
+import { getDatabase, update, ref} from "firebase/database" ;
 import { getAuth } from "firebase/auth";
 import RecentPosts from './RecentPosts.jsx';
 
@@ -67,12 +68,20 @@ function AboutMe(props) {
     const [bio, setBio] = useState(user.bio);
     const [location, setLocation] = useState(user.location);
 
+    const handleSave = () => {
+        const db = getDatabase();
+        const uid = getAuth().currentUser.uid;
+
+        update(ref(db, "users/" + uid), {bio, location});
+        setEditing(false);
+    }
+
     return (
         <section className="about-me">
             <div className="flex-Horizontal">
                 <h2 className="bold">About Me</h2>
                 <img src="../img/favicon-full.png" style={{width: "24px"}} />
-                <button className="edit-btn" style={{marginLeft: "auto"}} onClick={() => setEditing(!editing)}>
+                <button className="edit-btn" style={{marginLeft: "auto"}} onClick={() => editing ? handleSave() : setEditing(true)}>
                     {editing ? "Save" : "Edit"}
                 </button>
             </div>

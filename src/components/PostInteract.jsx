@@ -14,7 +14,25 @@ export function PostInteract(props) {
     const { currentUser } = props;
     const [commentStateArray, setCommentStateArray] = useState([]);
     const [tagFilterState, setTagFilterState] = useState('');
+    const [postStateArray, setPostStateArray] = useState([]);
+
+    console.log(INITIAL_POSTS);
     
+    useEffect(() => {
+        const db = getDatabase();
+        const postRef = ref(db, "posts");
+
+        onValue(postRef, (snapshot) => {
+            const data = snapshot.val();
+            const dataKeys = Object.keys(data);
+            const dataArray = dataKeys.map((key) => {
+                return { firebaseKey: key, ...data[key]}
+            })
+            console.log(dataArray);
+            setPostStateArray(dataArray);
+        })
+    }, [])
+
     useEffect(() => {
         const db = getDatabase();
         const commentRef = ref(db, "comments");
@@ -32,7 +50,7 @@ export function PostInteract(props) {
     
     function addComment(postObj, text) {
         const newComment = {
-            postID: postObj.id,
+            postID: postObj.key,
             username: currentUser,
             timestamp: Date.now(),
             text: text
@@ -43,7 +61,7 @@ export function PostInteract(props) {
         firebasePush(commentRef, newComment);
     }
 
-    const displayedData = INITIAL_POSTS.filter((post) => {
+    const displayedData = postStateArray.filter((post) => {
     if (tagFilterState === "") {
         return post;
     }
@@ -51,7 +69,7 @@ export function PostInteract(props) {
     })
 
     const tagOptions = new Set();
-    for (const postObj of INITIAL_POSTS) {
+    for (const postObj of postStateArray) {
         for (const tag of postObj.tag) {
             tagOptions.add(tag);
         }
@@ -59,7 +77,7 @@ export function PostInteract(props) {
 
     const postElemArr = displayedData.map((postObj) => {
         const commentElemArr = commentStateArray.filter((commentObj) => {
-            return commentObj.postID == postObj.id
+            return commentObj.postID == postObj.key
         }).map((commentObj) => {
             return(
                 <div className="comment-flex-Horizontal" key={commentObj.firebaseKey}>
@@ -73,7 +91,7 @@ export function PostInteract(props) {
             return(<p className="tag" key={tag}>{tag}</p>)
         })
         return(
-            <div className="post" key={postObj.id}>
+            <div className="post" key={postObj.key}>
                 <PostContent post={postObj} tags={tagElemArr}/>
                 <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser}/>
             </div>
@@ -101,7 +119,7 @@ function PostContent(props) {
                 <p><NavLink to={"/profile/"+post.username}>{"@"+post.username}</NavLink></p>
             </div>
             <div className="flex-Horizontal bold">Tags: {tags}</div> 
-            <img src={"../"+post.src} alt={"pixel art of "+post.title} className={post.class}/>          
+            <img src={post.src} alt={"pixel art of "+post.title} className={post.class}/>          
         </div>
     )
 }

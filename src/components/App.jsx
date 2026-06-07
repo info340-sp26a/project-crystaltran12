@@ -30,10 +30,7 @@ function App() {
           <Route path=":userNameString" element={ <UserDetail/> } />
         </Route>
         <Route path="/explore" element={ <ExplorePage currentUser={currentUser}/> } />
-        <Route
-  path="/login"
-  element={ <LoginPage setCurrentUser={setCurrentUser} /> }
-/>
+        <Route path="/login" element={ <LoginPage setCurrentUser={setCurrentUser} /> } />
         <Route path="/canvas" element={ <CanvasPage /> } />
         <Route path="*" element={ <Navigate to="/home" /> } />
       </Routes>

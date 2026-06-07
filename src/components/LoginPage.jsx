@@ -22,6 +22,7 @@ export default function LoginPage({ setCurrentUser }) {
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
+  const [signupName, setSignupName] = useState("");
   const [signupUsername, setSignupUsername] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
@@ -86,7 +87,7 @@ export default function LoginPage({ setCurrentUser }) {
 
           const userObj = {
             uid: user.uid,
-            name: signupUsername,
+            name: signupName,
             username: signupUsername,
             email: signupEmail,
             avatar: avatar,
@@ -151,6 +152,15 @@ export default function LoginPage({ setCurrentUser }) {
             <h2>Create Account</h2>
 
             <form onSubmit={handleSignUp}>
+              <label htmlFor="signup-name">Name</label>
+              <input
+                id="signup-name"
+                type="text"
+                value={signupName}
+                onChange={(event) => setSignupName(event.target.value)}
+                placeholder="Choose your displayed name"
+              />
+
               <label htmlFor="signup-username">Username</label>
               <input
                 id="signup-username"

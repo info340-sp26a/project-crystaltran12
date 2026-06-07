@@ -16,7 +16,6 @@ export function PostInteract(props) {
     const [tagFilterState, setTagFilterState] = useState('');
     const [postStateArray, setPostStateArray] = useState([]);
 
-    console.log(INITIAL_POSTS);
     
     useEffect(() => {
         const db = getDatabase();
@@ -61,7 +60,7 @@ export function PostInteract(props) {
         firebasePush(commentRef, newComment);
     }
 
-    const displayedData = postStateArray.filter((post) => {
+    const displayedData = INITIAL_POSTS.filter((post) => {
     if (tagFilterState === "") {
         return post;
     }
@@ -69,7 +68,7 @@ export function PostInteract(props) {
     })
 
     const tagOptions = new Set();
-    for (const postObj of postStateArray) {
+    for (const postObj of INITIAL_POSTS) {
         for (const tag of postObj.tag) {
             tagOptions.add(tag);
         }

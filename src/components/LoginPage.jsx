@@ -20,6 +20,7 @@ export default function LoginPage({ setCurrentUser }) {
   const [avatar, setAvatar] = useState("/img/profile_pic.png");
 
   const [message, setMessage] = useState("");
+  const [showSignUp, setShowSignUp] = useState(false);
 
   const navigate = useNavigate();
   const auth = getAuth();
@@ -35,8 +36,10 @@ export default function LoginPage({ setCurrentUser }) {
         return get(userRef).then((snapshot) => {
           if (snapshot.exists()) {
             const userData = snapshot.val();
+
             setCurrentUser(userData.username);
             setMessage("Logged in successfully.");
+
             navigate("/profile/" + userData.username);
           } else {
             setMessage("No profile found for this account.");
@@ -44,7 +47,15 @@ export default function LoginPage({ setCurrentUser }) {
         });
       })
       .catch((error) => {
-        setMessage(error.message);
+        if (
+          error.code === "auth/user-not-found" ||
+          error.code === "auth/invalid-credential"
+        ) {
+          setMessage("No account found. Please create an account.");
+          setShowSignUp(true);
+        } else {
+          setMessage(error.message);
+        }
       });
   };
 
@@ -68,6 +79,7 @@ export default function LoginPage({ setCurrentUser }) {
           photoURL: avatar
         }).then(() => {
           const userRef = ref(db, "users/" + user.uid);
+
           return set(userRef, userObj).then(() => {
             setCurrentUser(userObj.username);
             return userObj;
@@ -114,53 +126,61 @@ export default function LoginPage({ setCurrentUser }) {
           </form>
         </section>
 
-        <section className="auth-box">
-          <h2>Sign Up</h2>
+        {showSignUp && (
+          <section className="auth-box">
+            <h2>Create Account</h2>
 
-          <form onSubmit={handleSignUp}>
-            <label htmlFor="signup-username">Username</label>
-            <input
-              id="signup-username"
-              type="text"
-              value={signupUsername}
-              onChange={(event) => setSignupUsername(event.target.value)}
-              placeholder="Choose a username"
-            />
+            <form onSubmit={handleSignUp}>
+              <label htmlFor="signup-username">Username</label>
+              <input
+                id="signup-username"
+                type="text"
+                value={signupUsername}
+                onChange={(event) => setSignupUsername(event.target.value)}
+                placeholder="Choose a username"
+              />
 
-            <label htmlFor="signup-email">Email</label>
-            <input
-              id="signup-email"
-              type="email"
-              value={signupEmail}
-              onChange={(event) => setSignupEmail(event.target.value)}
-              placeholder="Enter your email"
-            />
+              <label htmlFor="signup-email">Email</label>
+              <input
+                id="signup-email"
+                type="email"
+                value={signupEmail}
+                onChange={(event) => setSignupEmail(event.target.value)}
+                placeholder="Enter your email"
+              />
 
-            <label htmlFor="signup-password">Password</label>
-            <input
-              id="signup-password"
-              type="password"
-              value={signupPassword}
-              onChange={(event) => setSignupPassword(event.target.value)}
-              placeholder="Create a password"
-            />
+              <label htmlFor="signup-password">Password</label>
+              <input
+                id="signup-password"
+                type="password"
+                value={signupPassword}
+                onChange={(event) => setSignupPassword(event.target.value)}
+                placeholder="Create a password"
+              />
 
-            <label htmlFor="avatar-select">Choose an avatar</label>
-            <select
-              id="avatar-select"
-              value={avatar}
-              onChange={(event) => setAvatar(event.target.value)}
-            >
-              <option value="/img/profile_pic.png">Default profile</option>
-              <option value="/img/dino-pixel.png">Dino</option>
-              <option value="/img/lucky-block.png">Lucky block</option>
-            </select>
+              <label htmlFor="avatar-select">Choose an avatar</label>
+              <select
+                id="avatar-select"
+                value={avatar}
+                onChange={(event) => setAvatar(event.target.value)}
+              >
+                <option value="/img/profile_pic.png">
+                  Default profile
+                </option>
+                <option value="/img/dino-pixel.png">
+                  Dino
+                </option>
+                <option value="/img/lucky-block.png">
+                  Lucky block
+                </option>
+              </select>
 
-            <button type="submit">Sign Up</button>
-          </form>
-        </section>
+              <button type="submit">Create Account</button>
+            </form>
+          </section>
+        )}
 
-        <p>{message}</p>
+        {message && <p>{message}</p>}
       </main>
     </>
   );

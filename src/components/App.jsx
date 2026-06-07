@@ -12,6 +12,7 @@ import { UserDetail } from './UserDetail.jsx';
 
 function App() {
   const [currentUser, setCurrentUser] = useState('');
+  const [showSignUp, setShowSignUp] = useState(false);
 
   useEffect(() => {
     const auth = getAuth();

@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile
+} from "firebase/auth";
+import { getDatabase, ref, set, get } from "firebase/database";
 
 import Navbar from "./Navbar";
 
-export default function LoginPage() {
+export default function LoginPage({ setCurrentUser }) {
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
@@ -17,14 +23,25 @@ export default function LoginPage() {
 
   const navigate = useNavigate();
   const auth = getAuth();
+  const db = getDatabase();
 
   const handleLogin = (event) => {
     event.preventDefault();
 
     signInWithEmailAndPassword(auth, loginEmail, loginPassword)
       .then((userCredential) => {
-        setMessage("Logged in successfully.");
-        navigate("/profile/" + userCredential.user.displayName);
+        const userRef = ref(db, "users/" + userCredential.user.uid);
+
+        return get(userRef).then((snapshot) => {
+          if (snapshot.exists()) {
+            const userData = snapshot.val();
+            setCurrentUser(userData.username);
+            setMessage("Logged in successfully.");
+            navigate("/profile/" + userData.username);
+          } else {
+            setMessage("No profile found for this account.");
+          }
+        });
       })
       .catch((error) => {
         setMessage(error.message);
@@ -36,14 +53,30 @@ export default function LoginPage() {
 
     createUserWithEmailAndPassword(auth, signupEmail, signupPassword)
       .then((userCredential) => {
-        return updateProfile(userCredential.user, {
+        const user = userCredential.user;
+
+        const userObj = {
+          uid: user.uid,
+          name: signupUsername,
+          username: signupUsername,
+          email: signupEmail,
+          avatar: avatar
+        };
+
+        return updateProfile(user, {
           displayName: signupUsername,
           photoURL: avatar
+        }).then(() => {
+          const userRef = ref(db, "users/" + user.uid);
+          return set(userRef, userObj).then(() => {
+            setCurrentUser(userObj.username);
+            return userObj;
+          });
         });
       })
-      .then(() => {
+      .then((userObj) => {
         setMessage("Account created successfully.");
-        navigate("/profile/" + signupUsername);
+        navigate("/profile/" + userObj.username);
       })
       .catch((error) => {
         setMessage(error.message);

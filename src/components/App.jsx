@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { Route, Routes, Navigate, Link } from 'react-router';
 import Navbar from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
@@ -10,7 +11,15 @@ import { CanvasPage } from './CanvasPage.jsx';
 import { UserDetail } from './UserDetail.jsx';
 
 function App() {
-  const [currentUser, setCurrentUser] = useState('janedoe');
+  const [currentUser, setCurrentUser] = useState('');
+
+  useEffect(() => {
+    const auth = getAuth();
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user ? user.displayName : '');
+    });
+    return unsubscribe;
+  }, []);
 
   return (
     <>

@@ -26,6 +26,8 @@ export default function LoginPage({ setCurrentUser }) {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [avatar, setAvatar] = useState("/img/profile_pic.png");
+  const [bio, setBio] = useState("");
+  const [location, setLocation] = useState("");
 
   const [message, setMessage] = useState("");
   const [showSignUp, setShowSignUp] = useState(false);
@@ -87,7 +89,9 @@ export default function LoginPage({ setCurrentUser }) {
             name: signupUsername,
             username: signupUsername,
             email: signupEmail,
-            avatar: avatar
+            avatar: avatar,
+            bio: bio,
+            location: location
           };
 
           return updateProfile(user, {

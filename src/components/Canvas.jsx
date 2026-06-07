@@ -121,7 +121,7 @@ export function Canvas(props) {
 				"title": "title",
 				"caption": "caption",
 				"src": url,
-				"tag": ["random", "lucky"]
+				"tag": "lucky,random"
 			}
 
 

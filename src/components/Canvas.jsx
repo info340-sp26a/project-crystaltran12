@@ -27,6 +27,7 @@ export function Canvas(props) {
 		if (click) {
 			paint(r, c);
 		}
+		
 	};
 
 	const [grid, setGrid] = useState(function() {
@@ -35,7 +36,7 @@ export function Canvas(props) {
 
 	const [color, setColor] = useState(props.drawcolor);
 	const [click, setIsMouseDown] = useState(false);
-
+	const [undos, setUndo] = useState([]);
 
 
 
@@ -50,6 +51,9 @@ export function Canvas(props) {
 	}
 
 	function paint(r, c) {
+		setUndo(function(undo) {
+        	return [...undo, grid];
+    	});
 		setGrid(function (prev) {
 			return prev.map(function (row, rowSelect) {
 				return row.map(function (cell, colorSelect) {
@@ -63,6 +67,17 @@ export function Canvas(props) {
 		});
 	}
 
+	function undo() {
+		setUndo(function(undo) {
+			if (undo.length === 0) {
+				return undo;
+			}
+
+			setGrid(undo[undo.length - 1]);
+			
+			return undo.slice(0, undo.length - 1);
+		});
+	}
 	function exportImage() {
 		const canvas = document.createElement("canvas");
 			canvas.width = cols * size;
@@ -86,8 +101,7 @@ export function Canvas(props) {
 
 	const uploadImage = async (username, title, caption) => {
 		const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
-		// const imageRef = storageRef(storage, "group-ab7/posts/"+username+"_"+Date.now()+".png");
-		const imageRef = storageRef(storage, "group-ab7/posts/test.png");
+		const imageRef = storageRef(storage, "group-ab7/posts/"+"janedoe_"+Date.now()+".png");
 
 		// deleteObject(imageRef);
 		exportImage().toBlob(async function (blob) {
@@ -141,6 +155,14 @@ export function Canvas(props) {
 					}}>
 
 				</input>
+
+				<button className="hero-btn"
+					onClick={function () {
+						undo();
+					}}>
+
+					Undo
+				</button>
 
 				<button className="hero-btn"
 					onClick={function () {

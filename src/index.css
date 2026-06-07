@@ -265,6 +265,15 @@ input, textarea {
     white-space: pre-line;
 }
 
+.auth-box {
+    width: 24rem;
+    padding: 2rem;
+}
+
+.auth-box select {
+    margin-bottom: 1rem;
+}
+
 .auth-box form {
     display: flex;
     flex-direction: column;

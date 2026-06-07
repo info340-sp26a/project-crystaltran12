@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, NavLink } from "react-router";
 import _ from "lodash";
-import { Accordion } from "react-bootstrap";
+import { getAuth } from "firebase/auth";
 import RecentPosts from './RecentPosts.jsx';
 
 import DEFAULT_USERS from '../data/users.json';
@@ -10,18 +10,31 @@ import DEFAULT_POSTS from '../data/posts.json';
 export function UserDetail(props) {
     const urlParams = useParams();
     const userNameString = urlParams.userNameString;
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+    const isCurrentUser = currentUser && currentUser.displayName == userNameString;
 
     let user = _.find(DEFAULT_USERS, {username: userNameString});
 
-    if(!user) return <h2>No user specified</h2>
-    
+    if(!user) {
+        const joinDate = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        return (
+            <>
+                <div className="cover-section">
+                    <div style={{height: "200px", backgroundColor: "rgb(244, 214, 237)"}} />
+                </div>
+                <AboutMe user={{bio: "No bio yet.", location: "Seattle, WA", joined: joinDate}} />
+            </>
+        )
+    }
+
     let posts = DEFAULT_POSTS.filter((postObj) => {
         return postObj.username == user.username
     })
 
     return (
         <>
-            <ProfileHeader user={user} />
+            <ProfileHeader user={user} isCurrentUser={isCurrentUser} />
             <AboutMe user={user} />
             <RecentPosts posts={posts} />
         </>
@@ -29,18 +42,19 @@ export function UserDetail(props) {
 }
 
 function ProfileHeader(props) {
-    let user = props.user;
-
+    const user = props.user;
+    const isCurrentUser = props.isCurrentUser;
     return (
         <div className="cover-section">
             <img src={"../"+user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
             <div className="profile-head">
                 <div className="flex-Horizontal">
-                    <img src={"../"+user.profilePic} alt="Profile picture of user" className="small-profile" /> 
+                    <img src={"../"+user.profilePic} alt="Profile picture of user" className="small-profile" />
                     <div className="username">
                         <h2>{user.name}</h2>
-                        <p>{user.username} <button>Follow</button></p>
+                        <p>{user.username}</p>
                     </div>
+                    {!isCurrentUser && <button style={{marginLeft: "auto"}}>Follow</button>}
                 </div>
             </div>
         </div>
@@ -51,57 +65,29 @@ function AboutMe(props) {
     let user = props.user
     const [editing, setEditing] = useState(false);
     const [bio, setBio] = useState(user.bio);
+    const [location, setLocation] = useState(user.location);
 
     return (
         <section className="about-me">
-            <Accordion>
-                <div className="flex-Horizontal">
-                    <h2 className="bold">About Me</h2>
-                    <button className="btn-btn" onClick={() => setEditing(!editing)}>
-                        {editing ? "Save" : "Edit"}
-                    </button>
-                    <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
-                </div>
-                <Accordion.Body>
-                    {editing ? (
-                        <textarea value={bio} onChange={(e) => setBio(e.target.value)} rows={4} />
-                    ) : (
-                        <p>{bio}</p>
-                    )}
-                    <p>{user.location}</p>
-                    <p>Joined {user.joined}</p>  
-                </Accordion.Body>
-            </Accordion>
+            <div className="flex-Horizontal">
+                <h2 className="bold">About Me</h2>
+                <img src="../img/favicon-full.png" style={{width: "24px"}} />
+                <button className="edit-btn" style={{marginLeft: "auto"}} onClick={() => setEditing(!editing)}>
+                    {editing ? "Save" : "Edit"}
+                </button>
+            </div>
+            {editing ? (
+                <>
+                    <textarea value={bio} onChange={(e) => setBio(e.target.value)} rows={4} />
+                    <input value={location} onChange={(e) => setLocation(e.target.value)} />
+                </>
+            ) : (
+                <>
+                    <p>{bio}</p>
+                    <p>{location}</p>
+                </>
+            )}
+            <p>Joined {user.joined}</p>
         </section>
     );
 }
-
-
-
-
-// function RecentPosts(props) {
-//     let posts = props.posts
-
-//     let postCards = posts.map(function(post) {
-//         return (
-//             <div key={post.id} className="post">
-//                 <img src={"../"+post.src} alt={post.caption} className={post.class} />
-//                 <p>{post.title}</p>
-//             </div>
-//         );
-//     });
-
-//     return (
-//         <section>
-//             <Accordion>
-//                 <div className="flex-Horizontal">
-//                    <h2 className="bold"><NavLink to="/explore">Recent Posts</NavLink></h2>
-//                    <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
-//                 </div>
-//                 <Accordion.Body className="posts">
-//                     {postCards}
-//                 </Accordion.Body>                
-//             </Accordion>
-//         </section>
-//     );
-// }

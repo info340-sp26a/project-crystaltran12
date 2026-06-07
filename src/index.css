@@ -224,6 +224,17 @@ button {
     vertical-align: middle;
 }
 
+.accordion button.edit-btn {
+    background-color: rgb(192, 114, 161);
+    color: white;
+    border-radius: 5px;
+    margin: .5em;
+    padding: 8px 20px;
+    transform: none;
+    margin-left: auto;
+    border: 1.75px solid black;
+}
+
 button:hover {
     background-color: rgb(121, 168, 132);
 }

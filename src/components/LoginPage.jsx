@@ -22,9 +22,9 @@ export default function LoginPage() {
     event.preventDefault();
 
     signInWithEmailAndPassword(auth, loginEmail, loginPassword)
-      .then(() => {
+      .then((userCredential) => {
         setMessage("Logged in successfully.");
-        navigate("/profile");
+        navigate("/profile/" + userCredential.user.displayName);
       })
       .catch((error) => {
         setMessage(error.message);
@@ -43,7 +43,7 @@ export default function LoginPage() {
       })
       .then(() => {
         setMessage("Account created successfully.");
-        navigate("/profile");
+        navigate("/profile/" + signupUsername);
       })
       .catch((error) => {
         setMessage(error.message);

@@ -63,7 +63,7 @@ export function ReportComment(props) {
                         <p className="bold">Report Type:</p>
                         <select id="reportSelect" value={reportType} onChange={handleReportChange}>
                             <option value="">Select</option>
-                            <option value="harasment">Harasment</option>
+                            <option value="harasment">Harassment</option>
                             <option value="bullying">Bullying</option>
                             <option value="violence">Violence</option>
                             <option value="spam">Spam</option>

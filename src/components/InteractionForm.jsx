@@ -1,13 +1,23 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Accordion, Modal } from "react-bootstrap";
 import badWords from "profane-words";
+import { getDatabase, ref, onValue, runTransaction } from "firebase/database";
 
 export function InteractionForm(props) {
     const { comments, postObj, addComment, currentUser } = props;
 
     const [inputtedText, setInputtedText] = useState('');
-    const [likeState, setLikeState] = useState(0);
+    const [likeState, setLikeState] = useState({ count: 0, likedBy: {} });
+
+    useEffect(() => {
+        const db = getDatabase();
+        const likeRef = ref(db, "likes/" + postObj.id);
+        onValue(likeRef, (snapshot) => {
+            const data = snapshot.val();
+            setLikeState(data || { count: 0, likedBy: {} });
+        });
+    }, [postObj.id]);
     const [showWarning, setShowWarning] = useState(false);
     const [showLoginWarning, setShowLoginWarning] = useState(false);
 
@@ -38,11 +48,19 @@ export function InteractionForm(props) {
         setInputtedText('');
     }
 
-    const handleClick = (event) => {
+    const handleClick = () => {
         if (currentUser === '') {
-            setShowLoginWarning(true)
-        } else{
-            setLikeState(likeState + 1);
+            setShowLoginWarning(true);
+        } else if (!likeState.likedBy?.[currentUser]) {
+            const db = getDatabase();
+            const likeRef = ref(db, "likes/" + postObj.id);
+            runTransaction(likeRef, (current) => {
+                if (current?.likedBy?.[currentUser]) return current;
+                return {
+                    count: (current?.count || 0) + 1,
+                    likedBy: { ...(current?.likedBy || {}), [currentUser]: true }
+                };
+            });
         }
     }
 
@@ -67,7 +85,7 @@ export function InteractionForm(props) {
                     <button>Comment</button>
                     <textarea placeholder="Write a comment" onChange={handleChange} value={inputtedText}/>
                 </form>
-                <button onClick={handleClick} className="like"><img src="../img/like.png"/>{likeState}</button>              
+                <button onClick={handleClick} className="like"><img src="../img/like.png"/>{likeState.count}</button>              
             </div>
 
             <Modal show={showLoginWarning} backdrop="static" keyboard={false}>

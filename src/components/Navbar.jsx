@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { Dropdown } from 'react-bootstrap';
-import { getAuth, onAuthStateChanged } from 'firebase/auth';
+import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth';
 
 import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
@@ -26,6 +26,11 @@ function Navbar({title}) {
     const handleClick = (event) => {
         const path = event.currentTarget.name;
         navigate(path);
+    }
+
+    const handleLogout = () => {
+        const auth = getAuth();
+        signOut(auth).then(() => navigate("/home"));
     }
 
     const userSearchButtons = DEFAULT_USERS.filter((search) => {
@@ -56,6 +61,11 @@ function Navbar({title}) {
         )
     })
 
+    let authLink = <NavLink to="/login">Log In</NavLink>;
+    if (currentUser) {
+        authLink = <button onClick={handleLogout}>Log Out</button>;
+    }
+
     return (
         <header>
                 <h1>{title}</h1>
@@ -77,7 +87,7 @@ function Navbar({title}) {
                 <NavLink to={currentUser ? "/profile/" + currentUser.displayName : "/profile/janedoe"}>Profile</NavLink>
                 <NavLink to="/explore">Explore</NavLink>
                 <NavLink to="/canvas">Create</NavLink>
-                <NavLink to="/login">Log In</NavLink>
+                {authLink}
             </nav>
         </header>
     );

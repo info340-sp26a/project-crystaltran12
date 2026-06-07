@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, NavLink } from "react-router";
 import _ from "lodash";
-import { getDatabase, update, ref} from "firebase/database" ;
-import { getAuth } from "firebase/auth";
+import { getDatabase, update, ref, onValue} from "firebase/database" ;
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 import RecentPosts from './RecentPosts.jsx';
 
 import DEFAULT_USERS from '../data/users.json';
@@ -67,6 +67,21 @@ function AboutMe(props) {
     const [editing, setEditing] = useState(false);
     const [bio, setBio] = useState(user.bio);
     const [location, setLocation] = useState(user.location);
+
+    useEffect(() => {
+        const auth = getAuth();
+        onAuthStateChanged(auth, (user) => {
+            if (!user) return;
+            const db = getDatabase();
+            onValue(ref(db, "users/" + user.uid), (snapshot) => {
+                const data = snapshot.val();
+                if (!data) return;
+                setBio(data.bio);
+                setLocation(data.location);
+
+            })
+        })
+    }, []);
 
     const handleSave = () => {
         const db = getDatabase();

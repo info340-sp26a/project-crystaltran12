@@ -12,12 +12,12 @@ export function InteractionForm(props) {
 
     useEffect(() => {
         const db = getDatabase();
-        const likeRef = ref(db, "likes/" + postObj.id);
+        const likeRef = ref(db, "likes/" + postObj.firebaseKey);
         onValue(likeRef, (snapshot) => {
             const data = snapshot.val();
             setLikeState(data || { count: 0, likedBy: {} });
         });
-    }, [postObj.id]);
+    }, [postObj.firebaseKey]);
     const [showWarning, setShowWarning] = useState(false);
     const [showLoginWarning, setShowLoginWarning] = useState(false);
 
@@ -53,7 +53,7 @@ export function InteractionForm(props) {
             setShowLoginWarning(true);
         } else if (!likeState.likedBy?.[currentUser]) {
             const db = getDatabase();
-            const likeRef = ref(db, "likes/" + postObj.id);
+            const likeRef = ref(db, "likes/" + postObj.firebaseKey);
             runTransaction(likeRef, (current) => {
                 if (current?.likedBy?.[currentUser]) return current;
                 return {

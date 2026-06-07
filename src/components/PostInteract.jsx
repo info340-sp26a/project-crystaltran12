@@ -16,6 +16,10 @@ export function PostInteract(props) {
     const [tagFilterState, setTagFilterState] = useState('');
     const [postStateArray, setPostStateArray] = useState([]);
 
+    const test = "hi"
+    console.log(test);
+
+    console.log(test + "," + "bi")
     
     useEffect(() => {
         const db = getDatabase();
@@ -60,17 +64,20 @@ export function PostInteract(props) {
         firebasePush(commentRef, newComment);
     }
 
-    const displayedData = INITIAL_POSTS.filter((post) => {
-    if (tagFilterState === "") {
-        return post;
-    }
-    return post.tag.includes(tagFilterState);
+    const displayedData = postStateArray.filter((post) => {
+        if (tagFilterState === "") {
+            return post;
+        } else if (post.tag !== "") {
+        return post.tag.split(",").includes(tagFilterState); 
+        }
     })
 
     const tagOptions = new Set();
-    for (const postObj of INITIAL_POSTS) {
-        for (const tag of postObj.tag) {
-            tagOptions.add(tag);
+    for (const postObj of postStateArray) {
+        if(postObj.tag !== ""){
+            for (const tag of postObj.tag.split(",")) {
+                tagOptions.add(tag);
+            }            
         }
     }
 
@@ -86,9 +93,13 @@ export function PostInteract(props) {
                 </div>
             )
         })
-        const tagElemArr = postObj.tag.map((tag) => {
-            return(<p className="tag" key={tag}>{tag}</p>)
-        })
+        let tagElemArr = [<p className="tag" key="none">None</p>]
+        if (postObj.tag !== "") {
+            tagElemArr = postObj.tag.split(",").map((tag) => {
+                return(<p className="tag" key={tag}>{tag}</p>)
+            })
+        }
+
         return(
             <div className="post" key={postObj.key}>
                 <PostContent post={postObj} tags={tagElemArr}/>

@@ -1,8 +1,8 @@
 [
-    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "src":"img/dino-pixel.png", "id":1, "tag":["animal", "dino"]},
-    {"username":"janedoe", "title":"Falling Dino", "caption":"My second pixel art", "src":"img/dino-pixel.png", "id":2, "class":"right-rotate", "tag":["animal", "dino"]},
-    {"username":"janedoe", "title":"UpsideDown Dino", "caption":"My third pixel art", "src":"img/dino-pixel.png", "id":3, "class":"upsidedown-rotate", "tag":["animal", "dino"]},
-    {"username":"janedoe", "title":"Laying Dino", "caption":"My fourth pixel art", "src":"img/dino-pixel.png", "id":4, "class":"left-rotate", "tag":["animal", "dino"]},
-    {"username":"nguyenka", "title":"Lucky block", "caption":"An extremely lucky block", "src":"img/lucky-block.png", "id":5, "class":"right-rotate", "tag":["game", "luck"]},
-    {"username":"mbange", "title":"Smiley!!", "caption":"The epitome of happiness", "src":"img/smiley.png", "id":6, "tag":["random"]}
+    {"username":"janedoe", "title":"Dino", "caption":"My first pixel art", "src":"img/dino-pixel.png", "id":1, "tag":"animal,dino"},
+    {"username":"janedoe", "title":"Falling Dino", "caption":"My second pixel art", "src":"img/dino-pixel.png", "id":2, "class":"right-rotate", "tag":"animal,dino"},
+    {"username":"janedoe", "title":"UpsideDown Dino", "caption":"My third pixel art", "src":"img/dino-pixel.png", "id":3, "class":"upsidedown-rotate", "tag":"animal,dino"},
+    {"username":"janedoe", "title":"Laying Dino", "caption":"My fourth pixel art", "src":"img/dino-pixel.png", "id":4, "class":"left-rotate", "tag":"animal,dino"},
+    {"username":"nguyenka", "title":"Lucky block", "caption":"An extremely lucky block", "src":"img/lucky-block.png", "id":5, "class":"right-rotate", "tag":"game,luck"},
+    {"username":"mbange", "title":"Smiley!!", "caption":"The epitome of happiness", "src":"img/smiley.png", "id":6, "tag":"random"}
 ]

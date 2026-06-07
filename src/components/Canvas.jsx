@@ -78,6 +78,7 @@ export function Canvas(props) {
 			return undo.slice(0, undo.length - 1);
 		});
 	}
+
 	function exportImage() {
 		const canvas = document.createElement("canvas");
 			canvas.width = cols * size;
@@ -99,39 +100,40 @@ export function Canvas(props) {
  	}
 
 
-	const uploadImage = async (username, title, caption) => {
-		const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
-		const imageRef = storageRef(storage, "group-ab7/posts/"+"janedoe_"+Date.now()+".png");
-
-		// deleteObject(imageRef);
-		exportImage().toBlob(async function (blob) {
-			await uploadBytes(imageRef, blob)
-		}, "image/png");
+	const uploadImage = async function (username, title, caption, tag) {
 		
 
-		const url = await getDownloadURL(imageRef);
+		// deleteObject(imageRef);
+		exportImage().toBlob(
+		async function (image) {
 
-		/*
-		const newPost = {
-			"username": username,
-			"key": username+Date.now(),
-			"title": title,
-			"caption": caption,
-			"src": url
-		}
-		*/
-		const newPost = {
-			"username": "janedoe",
-			"key": "janedoe_"+Date.now(),
-			"title": "title",
-			"caption": "caption",
-			"src": url
-		}
-		const db = getDatabase();
+			const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
+			const imageRef = storageRef(storage, "group-ab7/posts/"+"janedoe_"+Date.now()+".png");
 
-		const allPostsRef = firebaseRef(db, "posts")
-		firebasePush(allPostsRef, newPost);
-		clearCanvas();
+
+			await uploadBytes(imageRef, image);
+			const url = await getDownloadURL(imageRef);
+
+
+			const newPost = {
+				"username": "janedoe",
+				"key": "janedoe_"+Date.now(),
+				"title": "title",
+				"caption": "caption",
+				"src": url,
+				"tag": "lucky,random"
+			}
+
+
+			const db = getDatabase();
+
+			const allPostsRef = firebaseRef(db, "posts")
+			firebasePush(allPostsRef, newPost);
+			clearCanvas();
+
+
+		}, "image/png");
+		
 	}
 
 
@@ -187,6 +189,8 @@ export function Canvas(props) {
 
 					Post Artwork
 				</button>
+
+				
 			</div>
 
 

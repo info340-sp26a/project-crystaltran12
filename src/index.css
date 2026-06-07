@@ -584,3 +584,9 @@ button.like:hover {
         align-items: flex-start;
     }
 }
+
+
+.grid-cell {
+  box-sizing: border-box;
+  border: 1px solid #eee;
+}

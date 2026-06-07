@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 import { getDatabase, ref as firebaseRef, push as firebasePush } from 'firebase/database';
 import { getApp } from 'firebase/app';
-
+import { getAuth } from "firebase/auth";
+import { CanvasExport } from './CanvasExport.jsx';
 
 
 export function Canvas(props) {
@@ -100,29 +101,34 @@ export function Canvas(props) {
  	}
 
 
-	const uploadImage = async function (username, title, caption, tag) {
-		
+	const uploadImage = async function (title, caption, tag) {
 
-		// deleteObject(imageRef);
 		exportImage().toBlob(
-		async function (image) {
+			async function (image) {
+			const user = getAuth().currentUser;
+
+			const username = user.displayName;
+			const timestamp = Date.now();
+			const key = username+"_"+timestamp;
 
 			const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
-			const imageRef = storageRef(storage, "group-ab7/posts/"+"janedoe_"+Date.now()+".png");
+			const imageRef = storageRef(storage, "group-ab7/posts/"+key+".png");
 
+			
 
 			await uploadBytes(imageRef, image);
 			const url = await getDownloadURL(imageRef);
 
-
 			const newPost = {
-				"username": "janedoe",
-				"key": "janedoe_"+Date.now(),
-				"title": "title",
-				"caption": "caption",
+				"username": username || "Anon",
+				"key": key,
+				"title": title || "Untitled",
+				"caption": caption || "Caption",
 				"src": url,
-				"tag": "lucky,random"
+				"tag": tag || "",
+				"timestamp": timestamp
 			}
+
 
 
 			const db = getDatabase();
@@ -135,12 +141,6 @@ export function Canvas(props) {
 		}, "image/png");
 		
 	}
-
-
-
-
-
-
 
 
 	return (
@@ -218,12 +218,12 @@ export function Canvas(props) {
 							handleMouseEnter(r, c);
 						}}
 
+						className="grid-cell"
+						
 						style={{
 							width: size,
 							height: size,
-							backgroundColor: color,
-							boxSizing: "border-box",
-							border: "1px solid #eee"
+							backgroundColor: color
 						}}
 
 					/>

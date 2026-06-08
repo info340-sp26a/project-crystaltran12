@@ -9,7 +9,7 @@ function RecentPosts(props) {
         return (
             <div key={post.firebaseKey} className="post">
                 <img src={post.src} alt={post.caption} className={post.class} />
-                <p>{post.title}</p>
+                <p className="bold" style={{textAlign: "center", fontSize: "1.2rem"}}><NavLink to={"/post/" + post.key} style={{textDecoration: "none", color: "#A3466E"}}>{post.title}</NavLink></p>
             </div>
         );
     });

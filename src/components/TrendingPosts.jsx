@@ -1,11 +1,6 @@
-// TODO: Implement TrendingPosts in explore page
-// Will work by tracking likes in posts.json and incrementing
-// when someone clicks on the like button in the explore
-// page. (Create new NavLink for trending?)
-
 import { useState, useEffect } from 'react';
 import { getDatabase, ref, onValue } from 'firebase/database';
-import NavBar from './Navbar.jsx';
+import { PostContent } from './PostInteract.jsx';
 
 export function TrendingPosts(props) {
     const { currentUser } = props;
@@ -46,24 +41,35 @@ export function TrendingPosts(props) {
         return countB - countA;
     })
 
+    const topPosts = sortedPosts.slice(0, 5);
     const postElements = [];
-    for (const post of sortedPosts) {
+    for (const post of topPosts) {
         let likeCount = 0;
         if (likes[post.firebaseKey]) {
             likeCount = likes[post.firebaseKey].count;
         }
 
+        let tagElems = [<p className="tag" key="none">None</p>];
+        if (post.tag !== "") {
+            tagElems = post.tag.split(",").map((tag) => {
+                return (<p className="tag" key={tag}>{tag}</p>);
+            });
+        }
+
         postElements.push(
-            <p key={post.firebaseKey}>
-                {post.title} - {likeCount} likes
-            </p>
+            <div key={post.firebaseKey} className="post">
+                <PostContent post={post} tags={tagElems} />
+                <p className="bold">{likeCount} likes</p>
+            </div>
         );
     }
 
         return (
-            <>
-            <NavBar title="Trending" />
-            {postElements}
-            </>
+            <section>
+            <h2 className="bold">Trending</h2>
+            <div className="gallery">
+                {postElements}
+            </div>
+            </section>
         )
 }

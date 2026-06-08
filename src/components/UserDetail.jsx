@@ -11,8 +11,13 @@ import DEFAULT_POSTS from '../data/posts.json';
 export function UserDetail(props) {
     const urlParams = useParams();
     const userNameString = urlParams.userNameString;
-    const auth = getAuth();
-    const currentUser = auth.currentUser;
+    const [currentUser, setCurrentUser] = useState(null);
+
+    useEffect(() => {
+        const auth = getAuth();
+        return onAuthStateChanged(auth, setCurrentUser);
+    }, []);
+
     const isCurrentUser = currentUser && currentUser.displayName == userNameString;
 
     let user = _.find(DEFAULT_USERS, {username: userNameString});
@@ -24,7 +29,7 @@ export function UserDetail(props) {
                 <div className="cover-section">
                     <div style={{height: "200px", backgroundColor: "rgb(244, 214, 237)"}} />
                 </div>
-                <AboutMe user={{bio: "No bio yet.", location: "Seattle, WA", joined: joinDate}} />
+                <AboutMe user={{bio: "No bio yet.", location: "Seattle, WA", joined: joinDate}} isCurrentUser={isCurrentUser} username={userNameString} />
             </>
         )
     }
@@ -36,7 +41,7 @@ export function UserDetail(props) {
     return (
         <>
             <ProfileHeader user={user} isCurrentUser={isCurrentUser} />
-            <AboutMe user={user} />
+            <AboutMe user={user} isCurrentUser={isCurrentUser} username={userNameString} />
             <RecentPosts posts={posts} />
         </>
     )
@@ -64,30 +69,27 @@ function ProfileHeader(props) {
 
 function AboutMe(props) {
     let user = props.user
+    const isCurrentUser = props.isCurrentUser;
+    const username = props.username;
     const [editing, setEditing] = useState(false);
     const [bio, setBio] = useState(user.bio);
     const [location, setLocation] = useState(user.location);
 
     useEffect(() => {
-        const auth = getAuth();
-        onAuthStateChanged(auth, (user) => {
-            if (!user) return;
-            const db = getDatabase();
-            onValue(ref(db, "users/" + user.uid), (snapshot) => {
-                const data = snapshot.val();
-                if (!data) return;
-                setBio(data.bio);
-                setLocation(data.location);
-
-            })
-        })
-    }, []);
+        const db = getDatabase();
+        onValue(ref(db, "profiles/" + username), (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            setBio(data.bio);
+            setLocation(data.location);
+        });
+    }, [username]);
 
     const handleSave = () => {
         const db = getDatabase();
-        const uid = getAuth().currentUser.uid;
+        const displayName = getAuth().currentUser.displayName;
 
-        update(ref(db, "users/" + uid), {bio, location});
+        update(ref(db, "profiles/" + displayName), {bio, location});
         setEditing(false);
     }
 

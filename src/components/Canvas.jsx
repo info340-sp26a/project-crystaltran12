@@ -3,16 +3,12 @@ import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObjec
 import { getDatabase, ref as firebaseRef, push as firebasePush } from 'firebase/database';
 import { getApp } from 'firebase/app';
 import { getAuth } from "firebase/auth";
-import { CanvasExport } from './CanvasExport.jsx';
 
 
 export function Canvas(props) {
 	const rows = props.rows;
 	const cols = props.cols;
 	const size = props.size;
-
-
-
 
 	
 	const handleMouseDown = function(r, c) {
@@ -175,16 +171,6 @@ export function Canvas(props) {
 
 					Undo
 				</button>
-
-				{/*
-				<button className="hero-btn"
-					onClick={function () {
-						exportImage();
-					}}>
-
-					Export PNG
-				</button>
-				*/}
 
 				<button className="hero-btn"
 					onClick={function () {

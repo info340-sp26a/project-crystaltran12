@@ -11,7 +11,7 @@ import DEFAULT_USERS from '../data/users.json';
 import INITIAL_POSTS from '../data/posts.json';
 
 export function PostInteract(props) {
-    const { currentUser } = props;
+    const { currentUser, individualPostID } = props;
     const [commentStateArray, setCommentStateArray] = useState([]);
     const [tagFilterState, setTagFilterState] = useState('');
     const [postStateArray, setPostStateArray] = useState([]);
@@ -65,6 +65,9 @@ export function PostInteract(props) {
     }
 
     const displayedData = postStateArray.filter((post) => {
+    if (individualPostID) {
+        return post.key === individualPostID;
+    }
         if (tagFilterState === "") {
             return post;
         } else if (post.tag !== "") {
@@ -124,7 +127,7 @@ function PostContent(props) {
     return (
         <div className="post-content">
             <div className="pannel">
-                <h2 className="bold word-wrap">{post.title}</h2>
+                <h2 className="bold word-wrap"><NavLink to={"/post/" + post.key}>{post.title}</NavLink></h2>
                 <p className="word-wrap">{post.caption}</p>
                 <p><NavLink to={"/profile/"+post.username}>{"@"+post.username}</NavLink></p>
             </div>

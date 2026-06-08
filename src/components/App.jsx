@@ -9,6 +9,7 @@ import { HomePage } from './HomePage.jsx';
 import ProfilePage from './ProfilePage.jsx';
 import { CanvasPage } from './CanvasPage.jsx';
 import { UserDetail } from './UserDetail.jsx';
+import { PostIndividual } from './PostIndividual.jsx';
 
 function App() {
   const [currentUser, setCurrentUser] = useState('');
@@ -31,6 +32,7 @@ function App() {
           <Route path=":userNameString" element={ <UserDetail/> } />
         </Route>
         <Route path="/explore" element={ <ExplorePage currentUser={currentUser}/> } />
+        <Route path="/post/:postID" element={<PostIndividual currentUser={currentUser} />} />
         <Route path="/login" element={ <LoginPage setCurrentUser={setCurrentUser} /> } />
         <Route path="/canvas" element={ <CanvasPage /> } />
         <Route path="*" element={ <Navigate to="/home" /> } />

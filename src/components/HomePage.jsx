@@ -7,7 +7,7 @@ import DEFAULT_POSTS from '../data/posts.json'
 export function HomePage(props) {
     return (
         <>
-            <Navbar title="Home"/>
+            <Navbar title="PixelBoard"/>
             <HeroBanner/>
             <RecentPosts posts={DEFAULT_POSTS} />
             <CommunityGallery />

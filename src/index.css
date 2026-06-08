@@ -107,7 +107,7 @@ nav a {
 }
 
 .pannel {
-    justify-items: center;
+    text-align: center;
     background-color:rgb(244, 214, 237);
     border-radius: 2rem;
     color: rgb(171, 65, 128);

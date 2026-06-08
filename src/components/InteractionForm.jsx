@@ -5,7 +5,12 @@ import badWords from "profane-words";
 import { getDatabase, ref, onValue, runTransaction } from "firebase/database";
 
 export function InteractionForm(props) {
-    const { comments, postObj, addComment, currentUser } = props;
+    const { comments, postObj, addComment, currentUser, individualPost } = props;
+    
+    let defaultAccordionKey = null;
+    if (individualPost) {
+        defaultAccordionKey = "0";
+    }
 
     const [inputtedText, setInputtedText] = useState('');
     const [likeState, setLikeState] = useState({ count: 0, likedBy: {} });
@@ -111,12 +116,14 @@ export function InteractionForm(props) {
                 </Modal.Body>
             </Modal>
             
-            <Accordion className="post-artifact">
-                <div className="flex-Horizontal">
-                    <h3 className="bold">Comments</h3>
-                    <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
-                </div>
-                <Accordion.Body>{comments}</Accordion.Body>
+            <Accordion className="post-artifact" defaultActiveKey={defaultAccordionKey}>
+                <Accordion.Item eventKey="0">
+                    <div className="flex-Horizontal">
+                        <h3 className="bold">Comments</h3>
+                        <Accordion.Header><img src="../img/favicon-full.png"/></Accordion.Header>
+                    </div>
+                    <Accordion.Body>{comments}</Accordion.Body>
+                </Accordion.Item>
             </Accordion>
         </>
     )

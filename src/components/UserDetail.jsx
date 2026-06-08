@@ -98,9 +98,9 @@ function AboutMe(props) {
             <div className="flex-Horizontal">
                 <h2 className="bold">About Me</h2>
                 <img src="../img/favicon-full.png" style={{width: "24px"}} />
-                <button className="edit-btn" style={{marginLeft: "auto"}} onClick={() => editing ? handleSave() : setEditing(true)}>
+                {isCurrentUser && <button className="edit-btn" style={{marginLeft: "auto"}} onClick={() => editing ? handleSave() : setEditing(true)}>
                     {editing ? "Save" : "Edit"}
-                </button>
+                </button>}
             </div>
             {editing ? (
                 <>

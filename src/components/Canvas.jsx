@@ -39,6 +39,9 @@ export function Canvas(props) {
 	const [click, setIsMouseDown] = useState(false);
 	const [undos, setUndo] = useState([]);
 
+	const [title, setTitle] = useState("");
+	const [caption, setCaption] = useState("");
+	const [tag, setTag] = useState("");
 
 
 
@@ -51,6 +54,11 @@ export function Canvas(props) {
 		setGrid(PixelGrid(rows, cols, props.bgcolor));
 	}
 
+	function clearInputs() {
+		setTitle("");
+		setCaption("");
+		setTag("");
+	}
 	function paint(r, c) {
 		setUndo(function(undo) {
         	return [...undo, grid];
@@ -110,6 +118,7 @@ export function Canvas(props) {
 			const username = user.displayName;
 			const timestamp = Date.now();
 			const key = username+"_"+timestamp;
+			const tags = tag.replace(/\s+/g, "");
 
 			const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
 			const imageRef = storageRef(storage, "group-ab7/posts/"+key+".png");
@@ -125,7 +134,7 @@ export function Canvas(props) {
 				"title": title || "Untitled",
 				"caption": caption || "Caption",
 				"src": url,
-				"tag": tag || "",
+				"tag": tags || "",
 				"timestamp": timestamp
 			}
 
@@ -136,6 +145,7 @@ export function Canvas(props) {
 			const allPostsRef = firebaseRef(db, "posts")
 			firebasePush(allPostsRef, newPost);
 			clearCanvas();
+			clearInputs();
 
 
 		}, "image/png");
@@ -166,6 +176,7 @@ export function Canvas(props) {
 					Undo
 				</button>
 
+				{/*
 				<button className="hero-btn"
 					onClick={function () {
 						exportImage();
@@ -173,6 +184,7 @@ export function Canvas(props) {
 
 					Export PNG
 				</button>
+				*/}
 
 				<button className="hero-btn"
 					onClick={function () {
@@ -184,7 +196,7 @@ export function Canvas(props) {
 
 				<button className="hero-btn"
 					onClick={function () {
-						uploadImage();
+						uploadImage(title, caption, tag);
 					}}>
 
 					Post Artwork
@@ -232,6 +244,35 @@ export function Canvas(props) {
 		})}
 
 		</div>
+
+		<input
+			type="text"
+			placeholder="Title"
+			value={title}
+			onChange={
+				function handleTitleChange(event) {
+					setTitle(event.target.value);
+				}}
+		/>
+		<input
+			type="text"
+			placeholder="Caption"
+			value={caption}
+			onChange={
+				function handleTitleChange(event) {
+					setCaption(event.target.value);
+				}}
+		/>
+		<input
+			type="text"
+			placeholder="Tags"
+			value={tag}
+			onChange={
+				function handleTitleChange(event) {
+					setTag(event.target.value);
+				}}
+		/>
+
 		</div>
 	);
 }

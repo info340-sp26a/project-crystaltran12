@@ -55,6 +55,13 @@ h2 a {
     color:#A3466E;
 }
 
+h2 a:hover {
+    background-color: rgb(121, 168, 132);
+    padding: 0.5rem;
+    border-style: solid;
+    border-radius:1rem;
+}
+
 .flex-Horizontal {
   display: flex;
   align-items: center;

@@ -16,10 +16,6 @@ export function PostInteract(props) {
     const [tagFilterState, setTagFilterState] = useState('');
     const [postStateArray, setPostStateArray] = useState([]);
 
-    const test = "hi"
-    console.log(test);
-
-    console.log(test + "," + "bi")
     
     useEffect(() => {
         const db = getDatabase();
@@ -31,7 +27,6 @@ export function PostInteract(props) {
             const dataArray = dataKeys.map((key) => {
                 return { firebaseKey: key, ...data[key]}
             })
-            console.log(dataArray);
             setPostStateArray(dataArray);
         })
     }, [])

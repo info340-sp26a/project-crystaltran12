@@ -1,13 +1,15 @@
 import { NavLink } from "react-router";
 
 function RecentPosts(props) {
-    let posts = props.posts;
+    let posts = [...props.posts];
+    posts.sort((postA, postB) => postB.timestamp - postA.timestamp);
+    posts = posts.slice(0, 5);
 
     let postCards = posts.map(function(post) {
         return (
-            <div key={post.id} className="post">
-                <img src={"../"+post.src} alt={post.caption} className={post.class} />
-                <p>{post.title}</p>
+            <div key={post.firebaseKey} className="post">
+                <img src={post.src} alt={post.caption} className={post.class} />
+                <p className="bold" style={{textAlign: "center", fontSize: "1.2rem"}}><NavLink to={"/post/" + post.key} style={{textDecoration: "none", color: "#A3466E"}}>{post.title}</NavLink></p>
             </div>
         );
     });

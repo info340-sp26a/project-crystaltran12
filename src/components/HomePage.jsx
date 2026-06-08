@@ -1,16 +1,34 @@
+import { useState, useEffect } from 'react'
+import { getDatabase, ref, onValue } from 'firebase/database'
 import HeroBanner from './HeroBanner.jsx'
 import Navbar from './Navbar.jsx'
 import RecentPosts from './RecentPosts.jsx'
 import { CommunityGallery } from './CommunityGallery.jsx'
-import DEFAULT_POSTS from '../data/posts.json'
 
 export function HomePage(props) {
+    const [posts, setPosts] = useState([]);
+
+    useEffect(() => {
+        const db = getDatabase();
+        const unsubscribe = onValue(ref(db, "posts"), (snapshot) => {
+            const data = snapshot.val();
+            const postArray = [];
+            for (const key in data) {
+                const post = data[key];
+                post.firebaseKey = key;
+                postArray.push(post);
+            }
+            setPosts(postArray);
+        });
+        return unsubscribe;
+    }, []);
+
     return (
         <>
             <Navbar title="PixelBoard"/>
             <HeroBanner/>
-            <RecentPosts posts={DEFAULT_POSTS} />
-            <CommunityGallery />
+            <RecentPosts posts={posts} />
+            <CommunityGallery posts={posts} />
         </>
     )
 }

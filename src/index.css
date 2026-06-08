@@ -50,6 +50,11 @@ nav a {
     transition: background-color 0.2s, color 0.2s;
 }
 
+h2 a {
+    text-decoration: none;
+    color:#A3466E;
+}
+
 .flex-Horizontal {
   display: flex;
   align-items: center;

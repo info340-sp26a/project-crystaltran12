@@ -66,7 +66,7 @@ h2 a {
 }
 
 .hero {
-    background-image: url('../img/hBanner_bg.png');
+    background-image: url('/img/hBanner_bg.png');
     background-size: cover;
     background-position: center;
     background-color: #b4ddee;
@@ -531,7 +531,7 @@ button.like:hover {
 
 @media (min-width: 768px) {
     body {
-        background-image: url('../img/bg-pink.png');
+        background-image: url('/img/bg-pink.png');
         background-size: cover;
         background-attachment: fixed;
         background-position: center;
@@ -567,7 +567,7 @@ button.like:hover {
     }
 
     .hero {
-        background-image: url('../img/bg-blue.png');
+        background-image: url('/img/hBanner_bg.png');
         background-size: cover;
         background-position: center;
         padding: 4rem 1.5rem;

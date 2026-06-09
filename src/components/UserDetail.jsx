@@ -175,7 +175,7 @@ function AboutMe(props) {
         <section className="about-me">
             <div className="flex-Horizontal">
                 <h2 className="bold">About Me</h2>
-                <img src="../img/favicon-full.png" style={{width: "24px"}} />
+                <img src="../img/favicon-full.png" alt="PixelBoard Logo" style={{width: "24px"}} />
                 {isCurrentUser && <button className="edit-btn" style={{marginLeft: "auto"}} onClick={() => editing ? handleSave() : setEditing(true)}>
                     {editing ? "Save" : "Edit"}
                 </button>}

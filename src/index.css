@@ -453,6 +453,7 @@ button.like:hover {
     background-color:rgb(244, 214, 237);
     color: rgb(171, 65, 128);
     border-color: #A3466E;
+    cursor: pointer;
 }
 
 #tagSelect {

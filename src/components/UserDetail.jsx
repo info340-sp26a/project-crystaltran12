@@ -59,7 +59,7 @@ export function UserDetail(props) {
         if (!firebaseUser) return <div>Loading...</div>;
         return (
             <>
-                <ProfileHeader user={firebaseUser} isCurrentUser={isCurrentUser} />
+                <ProfileHeader key={userNameString} user={firebaseUser} isCurrentUser={isCurrentUser} />
                 <AboutMe user={firebaseUser} isCurrentUser={isCurrentUser} username={userNameString} />
                 <RecentPosts posts={firebasePosts} currentUser={currentUser?.displayName} />
             </>
@@ -68,7 +68,7 @@ export function UserDetail(props) {
 
     return (
         <>
-            <ProfileHeader user={user} isCurrentUser={isCurrentUser} />
+            <ProfileHeader key={userNameString} user={user} isCurrentUser={isCurrentUser} />
             <AboutMe user={user} isCurrentUser={isCurrentUser} username={userNameString} />
             <RecentPosts posts={firebasePosts} currentUser={currentUser?.displayName} />
         </>
@@ -81,6 +81,10 @@ function ProfileHeader(props) {
     const [profilePic, setProfilePic] = useState(user.avatar || user.profilePic);
     const [showEditMenu, setShowEditMenu] = useState(false);
     const [userPosts, setUserPosts] = useState([]);
+
+    useEffect(() => {
+    setProfilePic(user.avatar || user.profilePic);
+    }, [user.avatar, user.profilePic]);
 
     useEffect(() => {
         const db = getDatabase();
@@ -103,17 +107,19 @@ function ProfileHeader(props) {
         setProfilePic(src);
         setShowEditMenu(false);
         const uid = getAuth().currentUser?.uid;
-        if (uid) update(ref(getDatabase(), "users/" + uid), {avatar: src});
+        if (uid) update(ref(getDatabase(), "users/" + uid), {avatar: src, coverPhoto: src});
     }
 
     return (
         <div className="cover-section">
-            <div style={{position: "relative"}}>
-                {user.coverPhoto
-                    ? <img src={user.coverPhoto.startsWith("http") || user.coverPhoto.startsWith("data:") ? user.coverPhoto : "../" + user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
-                    : <img src="../img/cover.jpg" alt="Cover photo of UW cherry blossoms" className="cover-photo" />
-                }
-            </div>
+            <div style={{
+                width: "100%",
+                height: "500px",
+                backgroundImage: `url(${user.coverPhoto && (user.coverPhoto.startsWith("http") || user.coverPhoto.startsWith("data:")) ? user.coverPhoto : "../" + (user.coverPhoto || "img/cover.jpg")})`,
+                backgroundRepeat: "repeat-x",
+                backgroundSize: "auto 100%",
+                borderRadius: "20px"
+            }} />
             <div className="profile-head">
                 <div className="flex-Horizontal">
                     <img src={profilePic} alt="Profile picture of user" className="small-profile" />

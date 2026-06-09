@@ -92,8 +92,10 @@ export default function LoginPage({ setCurrentUser }) {
             email: signupEmail,
             avatar: avatar,
             bio: bio,
-            location: location
-          };
+            location: location,
+            coverPhoto: "img/cover.jpg",
+            joined: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
+      };
 
           return updateProfile(user, {
             displayName: signupUsername,

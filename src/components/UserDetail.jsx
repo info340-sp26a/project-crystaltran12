@@ -12,37 +12,67 @@ export function UserDetail(props) {
     const urlParams = useParams();
     const userNameString = urlParams.userNameString;
     const [currentUser, setCurrentUser] = useState(null);
+    const [firebaseUser, setFirebaseUser] = useState(null);
+    const [firebasePosts, setFirebasePosts] = useState([]); 
 
     useEffect(() => {
         const auth = getAuth();
         return onAuthStateChanged(auth, setCurrentUser);
     }, []);
 
+    useEffect(() => {
+        const db = getDatabase();
+        const usersRef = ref(db, "users");
+        onValue(usersRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            const found = Object.values(data).find((users) => users.username == userNameString);
+            if (found) setFirebaseUser(found);
+        });
+    }, [userNameString]);
+
+    useEffect(() => {
+        const db = getDatabase();
+        const postsRef = ref(db, "posts");
+
+        onValue(postsRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            const dataKeys = Object.keys(data);
+            const dataArray = dataKeys.map((key) => {
+                return { firebaseKey: key, ...data[key] };
+            });
+            const userPosts = dataArray.filter(function(post) {
+                return post.username == userNameString;
+            }).sort(function(a, b) {
+                return (b.timestamp || 0) - (a.timestamp || 0);
+            }).slice(0, 6);
+            setFirebasePosts(userPosts);
+        });
+    }, [userNameString]);
+
     const isCurrentUser = currentUser && currentUser.displayName == userNameString;
 
     let user = _.find(DEFAULT_USERS, {username: userNameString});
 
-    if(!user) {
-        const joinDate = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    if (!user) {
+        if (!firebaseUser) return <div>Loading...</div>;
         return (
             <>
-                <div className="cover-section">
-                    <div style={{height: "200px", backgroundColor: "rgb(244, 214, 237)"}} />
-                </div>
-                <AboutMe user={{bio: "No bio yet.", location: "Seattle, WA", joined: joinDate}} isCurrentUser={isCurrentUser} username={userNameString} />
+                <ProfileHeader user={firebaseUser} isCurrentUser={isCurrentUser} />
+                <AboutMe user={firebaseUser} isCurrentUser={isCurrentUser} username={userNameString} />
+                <RecentPosts posts={firebasePosts} currentUser={currentUser?.displayName} />
             </>
         )
     }
 
-    let posts = DEFAULT_POSTS.filter((postObj) => {
-        return postObj.username == user.username
-    })
+    let staticPosts = DEFAULT_POSTS.filter((post) => post.username == user.username);
 
     return (
         <>
             <ProfileHeader user={user} isCurrentUser={isCurrentUser} />
             <AboutMe user={user} isCurrentUser={isCurrentUser} username={userNameString} />
-            <RecentPosts posts={posts} />
+            <RecentPosts posts={[...staticPosts, ...firebasePosts]} currentUser={currentUser?.displayName} />
         </>
     )
 }
@@ -50,17 +80,73 @@ export function UserDetail(props) {
 function ProfileHeader(props) {
     const user = props.user;
     const isCurrentUser = props.isCurrentUser;
+    const [profilePic, setProfilePic] = useState(user.avatar || user.profilePic);
+    const [showEditMenu, setShowEditMenu] = useState(false);
+    const [userPosts, setUserPosts] = useState([]);
+
+    useEffect(() => {
+        const db = getDatabase();
+        const postsRef = ref(db, "posts");
+        onValue(postsRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            const dataKeys = Object.keys(data);
+            const dataArray = dataKeys.map((key) => {
+                return { firebaseKey: key, ...data[key] };
+            });
+            const found = dataArray.filter(function(post) {
+                return post.username == user.username;
+            });
+            setUserPosts(found);
+        });
+    }, [user.username]);
+
+    function handlePickArt(src) {
+        setProfilePic(src);
+        setShowEditMenu(false);
+        const uid = getAuth().currentUser?.uid;
+        if (uid) update(ref(getDatabase(), "users/" + uid), {avatar: src});
+    }
+
     return (
         <div className="cover-section">
-            <img src={"../"+user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
+            <div style={{position: "relative"}}>
+                {user.coverPhoto
+                    ? <img src={user.coverPhoto.startsWith("http") || user.coverPhoto.startsWith("data:") ? user.coverPhoto : "../" + user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
+                    : <div style={{height: "200px", backgroundColor: "rgb(244, 214, 237)"}} />
+                }
+            </div>
             <div className="profile-head">
                 <div className="flex-Horizontal">
-                    <img src={"../"+user.profilePic} alt="Profile picture of user" className="small-profile" />
+                    <img src={profilePic} alt="Profile picture of user" className="small-profile" />
                     <div className="username">
                         <h2>{user.name}</h2>
                         <p>{user.username}</p>
                     </div>
                     {!isCurrentUser && <button style={{marginLeft: "auto"}}>Follow</button>}
+                    {isCurrentUser && (
+                        <div style={{marginLeft: "auto"}}>
+                            <button className="edit-btn" onClick={() => setShowEditMenu(!showEditMenu)}>
+                                {showEditMenu ? "Close" : "Edit Profile Picture"}
+                            </button>
+                            {showEditMenu && (
+                                <div className="flex-Horizontal" style={{position: "absolute", background: "white", borderRadius: "10px", padding: "0.5rem", flexWrap: "wrap", maxWidth: "400px"}}>
+                                    {userPosts.length === 0 && <p>No posts yet!</p>}
+                                    {userPosts.map(function(post) {
+                                        return (
+                                            <img
+                                                key={post.firebaseKey}
+                                                src={post.src}
+                                                alt={post.title}
+                                                onClick={() => handlePickArt(post.src)}
+                                                style={{width: "80px", height: "80px", objectFit: "cover", cursor: "pointer", margin: "4px", borderRadius: "8px"}}
+                                            />
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
@@ -77,19 +163,22 @@ function AboutMe(props) {
 
     useEffect(() => {
         const db = getDatabase();
-        onValue(ref(db, "profiles/" + username), (snapshot) => {
+        const usersRef = ref(db, "users");
+        onValue(usersRef, (snapshot) => {
             const data = snapshot.val();
             if (!data) return;
-            setBio(data.bio);
-            setLocation(data.location);
+            const found = Object.values(data).find((u) => u.username == username);
+            if (found) {
+                setBio(found.bio);
+                setLocation(found.location);
+            }
         });
     }, [username]);
 
     const handleSave = () => {
         const db = getDatabase();
-        const displayName = getAuth().currentUser.displayName;
-
-        update(ref(db, "profiles/" + displayName), {bio, location});
+        const uid = getAuth().currentUser.uid;
+        update(ref(db, "users/" + uid), {bio, location});
         setEditing(false);
     }
 

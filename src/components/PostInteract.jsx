@@ -128,7 +128,7 @@ export function PostInteract(props) {
     )
 }
 
-function PostContent(props) {
+export function PostContent(props) {
     const {post, tags} = props
     return (
         <div className="post-content">

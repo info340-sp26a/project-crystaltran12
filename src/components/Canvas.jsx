@@ -57,6 +57,7 @@ export function Canvas(props) {
 		setTag("");
 	}
 	function paint(r, c) {
+		setAlertMessage("")
 		setUndo(function(undo) {
         	return [...undo, grid];
     	});
@@ -129,7 +130,9 @@ export function Canvas(props) {
 		}else if(caption === ""){
 			setAlertMessage("Please fill out the caption before posting!");
         	return;
-		}setAlertMessage("");
+		}
+		
+		setAlertMessage("Uploading...");
 		
 		exportImage().toBlob(
 			async function (image) {
@@ -166,6 +169,8 @@ export function Canvas(props) {
 			firebasePush(allPostsRef, newPost);
 			clearCanvas();
 			clearInputs();
+
+			setAlertMessage("Successfully posted!");
 
 
 		}, "image/png");

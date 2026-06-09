@@ -145,6 +145,11 @@ export function Canvas(props) {
 				try{
 					const user = getAuth().currentUser;
 
+					if (!user) {
+						setAlertMessage("You must be logged in to post artwork.");
+						return;
+					}
+
 					const username = user.displayName;
 					const timestamp = Date.now();
 					const key = username+"_"+timestamp;

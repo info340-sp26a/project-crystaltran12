@@ -136,43 +136,45 @@ export function Canvas(props) {
 		
 		exportImage().toBlob(
 			async function (image) {
-			const user = getAuth().currentUser;
+				try{
+					const user = getAuth().currentUser;
 
-			const username = user.displayName;
-			const timestamp = Date.now();
-			const key = username+"_"+timestamp;
-			const tags = tag.replace(/\s+/g, "");
+					const username = user.displayName;
+					const timestamp = Date.now();
+					const key = username+"_"+timestamp;
+					const tags = tag.replace(/\s+/g, "");
 
-			const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
-			const imageRef = storageRef(storage, "group-ab7/posts/"+key+".png");
+					const storage = getStorage(getApp(), "gs://info340-media.firebasestorage.app");
+					const imageRef = storageRef(storage, "group-ab7/posts/"+key+".png");
 
-			
+					
 
-			await uploadBytes(imageRef, image);
-			const url = await getDownloadURL(imageRef);
+					await uploadBytes(imageRef, image);
+					const url = await getDownloadURL(imageRef);
 
-			const newPost = {
-				"username": username || "Anon",
-				"key": key,
-				"title": title || "Untitled",
-				"caption": caption || "Caption",
-				"src": url,
-				"tag": tags || "",
-				"timestamp": timestamp
-			}
-
-
-
-			const db = getDatabase();
-
-			const allPostsRef = firebaseRef(db, "posts")
-			firebasePush(allPostsRef, newPost);
-			clearCanvas();
-			clearInputs();
-
-			setAlertMessage("Successfully posted!");
+					const newPost = {
+						"username": username || "Anon",
+						"key": key,
+						"title": title || "Untitled",
+						"caption": caption || "Caption",
+						"src": url,
+						"tag": tags || "",
+						"timestamp": timestamp
+					}
 
 
+
+					const db = getDatabase();
+
+					const allPostsRef = firebaseRef(db, "posts")
+					firebasePush(allPostsRef, newPost);
+					clearCanvas();
+					clearInputs();
+
+					setAlertMessage("Successfully posted!");
+				} catch(error){
+					setAlertMessage("Upload failed. Please try again or check your connection.");
+				}
 		}, "image/png");
 		
 	}

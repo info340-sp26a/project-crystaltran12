@@ -22,7 +22,7 @@ export function UserDetail(props) {
         onValue(usersRef, (snapshot) => {
             const data = snapshot.val();
             if (!data) return;
-            const found = Object.values(data).find((users) => users.username == userNameString);
+            const found = Object.values(data).find((users) => users.username === userNameString);
             if (found) setFirebaseUser(found);
         });
     }, [userNameString]);
@@ -39,7 +39,7 @@ export function UserDetail(props) {
                 return { firebaseKey: key, ...data[key] };
             });
             const userPosts = dataArray.filter(function(post) {
-                return post.username == userNameString;
+                return post.username === userNameString;
             }).sort(function(a, b) {
                 return (b.timestamp || 0) - (a.timestamp || 0);
             }).slice(0, 6);
@@ -47,7 +47,7 @@ export function UserDetail(props) {
         });
     }, [userNameString]);
 
-    const isCurrentUser = currentUser && currentUser.displayName == userNameString;
+    const isCurrentUser = currentUser && currentUser.displayName === userNameString;
 
     if (!firebaseUser) return <div>Loading...</div>;
 
@@ -82,7 +82,7 @@ function ProfileHeader(props) {
                 return { firebaseKey: key, ...data[key] };
             });
             const found = dataArray.filter(function(post) {
-                return post.username == user.username;
+                return post.username === user.username;
             });
             setUserPosts(found);
         });
@@ -156,7 +156,7 @@ function AboutMe(props) {
         onValue(usersRef, (snapshot) => {
             const data = snapshot.val();
             if (!data) return;
-            const found = Object.values(data).find((u) => u.username == username);
+            const found = Object.values(data).find((u) => u.username === username);
             if (found) {
                 setBio(found.bio);
                 setLocation(found.location);

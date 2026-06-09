@@ -44,7 +44,8 @@ export function PostInteract(props) {
             setCommentStateArray(dataArray);
         })
     }, [])
-    
+
+
     function addComment(postObj, text) {
         const newComment = {
             postID: postObj.key,
@@ -94,7 +95,8 @@ export function PostInteract(props) {
         let tagElemArr = [<p className="tag" key="none">None</p>]
         if (postObj.tag !== "") {
             tagElemArr = postObj.tag.split(",").map((tag) => {
-                return(<p className="tag" key={tag}>{tag}</p>)
+                return(<p className="tag" key={tag} onClick={function() {setTagFilterState(tag);
+            }}>{tag}</p>)
             })
         }
 

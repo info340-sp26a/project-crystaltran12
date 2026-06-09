@@ -140,9 +140,11 @@ h2 a:hover {
 }
 
 .small-profile {
-    max-width: 5rem;
-    border-radius: 100%;
-    margin: 1rem;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 1rem;
 }
 
 .username {
@@ -207,7 +209,7 @@ footer {
     width: 100%;
     height: 500px;
     object-fit: cover;
-    object-position: center 85%;
+    object-position: center 75%;
     border-radius: 20px;
 }
 
@@ -451,6 +453,7 @@ button.like:hover {
     background-color:rgb(244, 214, 237);
     color: rgb(171, 65, 128);
     border-color: #A3466E;
+    cursor: pointer;
 }
 
 #tagSelect {

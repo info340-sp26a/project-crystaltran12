@@ -27,7 +27,7 @@ export function HomePage(props) {
         <>
             <Navbar title="PixelBoard"/>
             <HeroBanner/>
-            <RecentPosts posts={posts} />
+            <RecentPosts posts={posts} limit={5} />
             <CommunityGallery posts={posts} />
         </>
     )

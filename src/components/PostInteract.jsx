@@ -82,7 +82,7 @@ export function PostInteract(props) {
 
     const postElemArr = displayedData.map((postObj) => {
         const commentElemArr = commentStateArray.filter((commentObj) => {
-            return commentObj.postID == postObj.key
+            return commentObj.postID === postObj.key
         }).map((commentObj) => {
             return(
                 <div className="comment-flex-Horizontal" key={commentObj.firebaseKey}>

@@ -241,24 +241,18 @@ export function Canvas(props) {
 				<input
 					type="color"
 					value={color}
-					onChange={function (event) {
-						colorChange(event);
-					}}>
+					onChange={colorChange}>
 
 				</input>
 
 				<button className="hero-btn"
-					onClick={function () {
-						undo();
-					}}>
+					onClick={undo}>
 
 					Undo
 				</button>
 
 				<button className="hero-btn"
-					onClick={function () {
-						clearCanvas();
-					}}>
+					onClick={clearCanvas}>
 
 					Clear Canvas
 				</button>
@@ -286,9 +280,10 @@ export function Canvas(props) {
 			{renderGrid()}
 		</div>
 
+		<label htmlFor="title-input">Title: </label>
 		<input
+			id="title-input"
 			type="text"
-			label="Title"
 			placeholder="Title"
 			value={title}
 			onChange={
@@ -296,9 +291,10 @@ export function Canvas(props) {
 					setTitle(event.target.value);
 				}}
 		/>
+		<label htmlFor="caption-input"> Caption: </label>
 		<input
+			id="caption-input"
 			type="text"
-			label="Caption"
 			placeholder="Caption"
 			value={caption}
 			onChange={
@@ -306,9 +302,10 @@ export function Canvas(props) {
 					setCaption(event.target.value);
 				}}
 		/>
+		<label htmlFor="tags-input"> Tags: </label>
 		<input
+			id="tags-input"
 			type="text"
-			label="Tags"
 			placeholder="Tags"
 			value={tag}
 			onChange={

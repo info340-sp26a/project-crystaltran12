@@ -111,7 +111,7 @@ function ProfileHeader(props) {
             <div style={{position: "relative"}}>
                 {user.coverPhoto
                     ? <img src={user.coverPhoto.startsWith("http") || user.coverPhoto.startsWith("data:") ? user.coverPhoto : "../" + user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
-                    : <div style={{height: "200px", backgroundColor: "rgb(244, 214, 237)"}} />
+                    : <img src="../img/cover.jpg" alt="Cover photo of UW cherry blossoms" className="cover-photo" />
                 }
             </div>
             <div className="profile-head">
@@ -121,7 +121,6 @@ function ProfileHeader(props) {
                         <h2>{user.name}</h2>
                         <p>{user.username}</p>
                     </div>
-                    {!isCurrentUser && <button style={{marginLeft: "auto"}}>Follow</button>}
                     {isCurrentUser && (
                         <div style={{marginLeft: "auto"}}>
                             <button className="edit-btn" onClick={() => setShowEditMenu(!showEditMenu)}>

@@ -94,7 +94,7 @@ export default function LoginPage({ setCurrentUser }) {
             bio: bio,
             location: location,
             coverPhoto: "img/cover.jpg",
-            joined: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
+            joined: Date.now()
       };
 
           return updateProfile(user, {

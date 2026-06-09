@@ -90,7 +90,6 @@ function ProfileHeader(props) {
                         <h2>{user.name}</h2>
                         <p>{user.username}</p>
                     </div>
-                    {!isCurrentUser && <button style={{marginLeft: "auto"}}>Follow</button>}
                 </div>
             </div>
         </div>

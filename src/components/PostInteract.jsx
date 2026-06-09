@@ -6,9 +6,7 @@ import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } f
 import { InteractionForm } from './InteractionForm.jsx';
 import { TagFilterForm } from './TagFilterForm.jsx';
 import { ReportComment } from "./ReportComment";
-
-import DEFAULT_USERS from '../data/users.json';
-import INITIAL_POSTS from '../data/posts.json';
+import { ReportPost } from "./ReportPost.jsx";
 
 export function PostInteract(props) {
     const { currentUser, individualPost } = props;
@@ -102,7 +100,7 @@ export function PostInteract(props) {
 
         return(
             <div className="post" key={postObj.key}>
-                <PostContent post={postObj} tags={tagElemArr}/>
+                <PostContent post={postObj} tags={tagElemArr} currentUser={currentUser}/>
                 <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser} individualPost={individualPost}/>
             </div>
         )
@@ -125,13 +123,15 @@ export function PostInteract(props) {
 }
 
 export function PostContent(props) {
-    const {post, tags} = props
+    const {post, tags, currentUser} = props
     return (
         <div className="post-content">
+            <ReportPost post={post} reporter={currentUser}/>
             <div className="pannel">
                 <h2 className="bold word-wrap"><NavLink to={"/post/" + post.key}>{post.title}</NavLink></h2>
                 <p className="word-wrap">{post.caption}</p>
                 <p><NavLink to={"/profile/"+post.username}>{"@"+post.username}</NavLink></p>
+                
             </div>
             <div className="flex-Horizontal bold">Tags: {tags}</div> 
             <img src={post.src} alt={"pixel art of "+post.title} className={post.class}/>          

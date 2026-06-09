@@ -39,6 +39,7 @@ export function Canvas(props) {
 	const [caption, setCaption] = useState("");
 	const [tag, setTag] = useState("");
 
+	const [alertMessage, setAlertMessage] = useState("");
 
 
 
@@ -84,6 +85,17 @@ export function Canvas(props) {
 		});
 	}
 
+	function isCanvasEmpty() {
+		for (let r = 0; r < rows; r++) {
+			for (let c = 0; c < cols; c++) {
+				if (grid[r][c] !== props.bgcolor) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
 	function exportImage() {
 		const canvas = document.createElement("canvas");
 			canvas.width = cols * size;
@@ -107,6 +119,18 @@ export function Canvas(props) {
 
 	const uploadImage = async function (title, caption, tag) {
 
+		if(isCanvasEmpty()){
+			setAlertMessage("Your canvas is empty, please draw something before posting!");
+        	return;
+		}
+		else if (title === "") {
+			setAlertMessage("Please fill out the title before posting!");
+        	return;
+		}else if(caption === ""){
+			setAlertMessage("Please fill out the caption before posting!");
+        	return;
+		}setAlertMessage("");
+		
 		exportImage().toBlob(
 			async function (image) {
 			const user = getAuth().currentUser;
@@ -258,6 +282,7 @@ export function Canvas(props) {
 					setTag(event.target.value);
 				}}
 		/>
+		<p>{alertMessage}</p>
 
 		</div>
 	);

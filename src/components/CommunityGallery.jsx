@@ -1,30 +1,27 @@
 import { NavLink } from "react-router";
-import DEFAULT_POSTS from "../data/posts.json";
-import DEFAULT_USERS from "../data/users.json";
+import { Carousel } from "react-bootstrap";
 
 export function CommunityGallery(props) {
-    const galleryItems = DEFAULT_POSTS.map((post) => {
-        const user = DEFAULT_USERS.find(u => u.username === post.username);
-        const imgSrc = "/" + post.src.replace(/^public\//, "");
-        return (
-            <div key={post.id} className="gallery-item">
-                <img src={imgSrc} alt={post.caption} />
-                <div className="gallery-caption">
-                    <p className="bold">{post.title}</p>
-                    {user && (
-                        <NavLink to={"/profile/"+user.username}>{"@"+user.username}</NavLink>
-                    )}
-                </div>
+    const posts = props.posts || [];
+
+    if (posts.length === 0) return null;
+
+    const slides = posts.map((post) => (
+        <Carousel.Item key={post.firebaseKey}>
+            <img src={post.src} alt={post.caption} className="gallery-carousel-img" />
+            <div className="gallery-carousel-caption">
+                <p className="bold">{post.title}</p>
+                <NavLink to={"/profile/" + post.username}>{"@" + post.username}</NavLink>
             </div>
-        );
-    });
+        </Carousel.Item>
+    ));
 
     return (
         <section>
             <h2 className="bold">Community Gallery</h2>
-            <div className="gallery">
-                {galleryItems}
-            </div>
+            <Carousel interval={3000} fade indicators={false} className="gallery-carousel">
+                {slides}
+            </Carousel>
         </section>
     );
 }

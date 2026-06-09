@@ -6,9 +6,7 @@ import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } f
 import { InteractionForm } from './InteractionForm.jsx';
 import { TagFilterForm } from './TagFilterForm.jsx';
 import { ReportComment } from "./ReportComment";
-
-import DEFAULT_USERS from '../data/users.json';
-import INITIAL_POSTS from '../data/posts.json';
+import { ReportPost } from "./ReportPost.jsx";
 
 export function PostInteract(props) {
     const { currentUser, individualPost } = props;
@@ -16,10 +14,6 @@ export function PostInteract(props) {
     const [tagFilterState, setTagFilterState] = useState('');
     const [postStateArray, setPostStateArray] = useState([]);
 
-    const test = "hi"
-    console.log(test);
-
-    console.log(test + "," + "bi")
     
     useEffect(() => {
         const db = getDatabase();
@@ -31,7 +25,7 @@ export function PostInteract(props) {
             const dataArray = dataKeys.map((key) => {
                 return { firebaseKey: key, ...data[key]}
             })
-            console.log(dataArray);
+
             setPostStateArray(dataArray);
         })
     }, [])
@@ -72,7 +66,7 @@ export function PostInteract(props) {
         if (tagFilterState === "") {
             return post;
         } else if (post.tag !== "") {
-        return post.tag.split(",").includes(tagFilterState); 
+            return post.tag.split(",").includes(tagFilterState); 
         }
     })
 
@@ -106,8 +100,8 @@ export function PostInteract(props) {
 
         return(
             <div className="post" key={postObj.key}>
-                <PostContent post={postObj} tags={tagElemArr}/>
-                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser}/>
+                <PostContent post={postObj} tags={tagElemArr} currentUser={currentUser}/>
+                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser} individualPost={individualPost}/>
             </div>
         )
     })
@@ -132,10 +126,12 @@ export function PostContent(props) {
     const {post, tags} = props
     return (
         <div className="post-content">
+            <ReportPost post={post} reporter={currentUser}/>
             <div className="pannel">
                 <h2 className="bold word-wrap"><NavLink to={"/post/" + post.key}>{post.title}</NavLink></h2>
                 <p className="word-wrap">{post.caption}</p>
                 <p><NavLink to={"/profile/"+post.username}>{"@"+post.username}</NavLink></p>
+                
             </div>
             <div className="flex-Horizontal bold">Tags: {tags}</div> 
             <img src={post.src} alt={"pixel art of "+post.title} className={post.class}/>          

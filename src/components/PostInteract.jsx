@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router';
-import { Accordion, Modal } from "react-bootstrap";
 import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } from 'firebase/database';
 
 import { InteractionForm } from './InteractionForm.jsx';

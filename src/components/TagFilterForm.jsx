@@ -15,7 +15,7 @@ export function TagFilterForm(props) {
     return (
         <div className="flex-Horizontal">
             <p className="bold">Fliter Tags:</p>
-            <select id="tagSelect" value={tagFilterState} onChange={handleFilterChange}>
+            <select className="tagSelect" value={tagFilterState} onChange={handleFilterChange}>
                 <option value="">Select</option>
                 {optionElems}
             </select>

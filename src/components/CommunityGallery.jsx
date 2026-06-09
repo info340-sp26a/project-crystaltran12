@@ -6,7 +6,7 @@ export function CommunityGallery(props) {
 
     if (posts.length === 0) return null;
 
-    const slides = posts.map((post) => (
+    const slides = [...posts].sort(() => Math.random() - 0.5).map((post) => (
         <Carousel.Item key={post.firebaseKey}>
             <img src={post.src} alt={post.caption} className="gallery-carousel-img" />
             <div className="gallery-carousel-caption">

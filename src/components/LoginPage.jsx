@@ -18,7 +18,7 @@ import {
 
 import Navbar from "./Navbar";
 
-export default function LoginPage({ setCurrentUser }) {
+export default function LoginPage({ setCurrentUser, currentUser }) {
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
@@ -118,7 +118,7 @@ export default function LoginPage({ setCurrentUser }) {
 
   return (
     <>
-      <Navbar title="Log In" />
+      <Navbar title="Log In" currentUser={currentUser} />
 
       <main className="auth-container single-auth-container">
         {!showSignUp && (

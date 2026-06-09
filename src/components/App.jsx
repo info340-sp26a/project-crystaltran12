@@ -27,14 +27,14 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={ <Navigate to="/home" /> } />
-        <Route path="/home" element={ <HomePage /> } />
-        <Route path="/profile" element={ <ProfilePage /> } >
+        <Route path="/home" element={ <HomePage currentUser={currentUser}/> } />
+        <Route path="/profile" element={ <ProfilePage currentUser={currentUser}/> } >
           <Route path=":userNameString" element={ <UserDetail/> } />
         </Route>
         <Route path="/explore" element={ <ExplorePage currentUser={currentUser}/> } />
         <Route path="/post/:postID" element={<PostIndividual currentUser={currentUser} />} />
         <Route path="/login" element={ <LoginPage setCurrentUser={setCurrentUser} /> } />
-        <Route path="/canvas" element={ <CanvasPage /> } />
+        <Route path="/canvas" element={ <CanvasPage currentUser={currentUser}/> } />
         <Route path="*" element={ <Navigate to="/home" /> } />
       </Routes>
       <Footer />

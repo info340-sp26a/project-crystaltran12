@@ -103,7 +103,7 @@ function ProfileHeader(props) {
                 backgroundImage: `url(${user.coverPhoto && (user.coverPhoto.startsWith("http") || user.coverPhoto.startsWith("data:")) ? user.coverPhoto : "../" + (user.coverPhoto || "img/cover.jpg")})`,
                 backgroundRepeat: "repeat-x",
                 backgroundSize: "auto 100%",
-                backgroundPosition: "-40px",
+                backgroundPosition: "center",
                 borderRadius: "20px"
             }} />
             <div className="profile-head">

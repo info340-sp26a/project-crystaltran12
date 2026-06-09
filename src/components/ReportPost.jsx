@@ -36,6 +36,7 @@ export function ReportPost(props) {
 
     function makeReport(post, type, text) {
         const newReport = {
+            object: "post",
             postID: post.key,
             postTitle: post.title,
             postCap: post.caption,

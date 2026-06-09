@@ -36,6 +36,7 @@ export function ReportComment(props) {
 
     function makeReport(comment, type, text) {
         const newReport = {
+            object: "comment",
             commentID: comment.firebaseKey,
             commentText: comment.text,
             commenter: comment.username,

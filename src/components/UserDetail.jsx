@@ -104,7 +104,7 @@ export function UserDetail(props) {
         <>
             <ProfileHeader user={user} isCurrentUser={isCurrentUser} />
             <AboutMe user={user} isCurrentUser={isCurrentUser} username={userNameString} />
-            <RecentPosts posts={[...staticPosts, ...firebasePosts]} currentUser={currentUser?.displayName} />
+            <RecentPosts posts={[...posts, ...firebasePosts]} currentUser={currentUser?.displayName} />
         </>
     )
 }

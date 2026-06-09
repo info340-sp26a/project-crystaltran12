@@ -72,7 +72,7 @@ function RecentPosts(props) {
 
         return (
             <div className="post" key={postObj.firebaseKey}>
-                <PostContent post={postObj} tags={tagElemArr} />
+                <PostContent post={postObj} tags={tagElemArr} currentUser={currentUser} />
                 <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser} />
             </div>
         );

@@ -97,6 +97,13 @@ export function Canvas(props) {
 		return true;
 	}
 
+
+
+
+
+
+
+
 	function exportImage() {
 		const canvas = document.createElement("canvas");
 			canvas.width = cols * size;
@@ -116,7 +123,6 @@ export function Canvas(props) {
 		imageFile.click();
 		return canvas;
  	}
-
 
 	const uploadImage = async function (title, caption, tag) {
 
@@ -162,8 +168,6 @@ export function Canvas(props) {
 						"timestamp": timestamp
 					}
 
-
-
 					const db = getDatabase();
 
 					const allPostsRef = firebaseRef(db, "posts")
@@ -178,6 +182,49 @@ export function Canvas(props) {
 		}, "image/png");
 		
 	}
+
+
+
+	
+
+	function renderCell(r, c, color) {
+		return (
+			<div
+				key={r + "-" + c}
+				onMouseDown={function () {
+					handleMouseDown(r, c);
+				}}
+				onMouseEnter={function () {
+					handleMouseEnter(r, c);
+				}}
+				className="grid-cell"
+				style={{
+					width: size,
+					height: size,
+					backgroundColor: color
+				}}
+			/>
+		);
+	}
+
+	function renderRow(row, r) {
+		return row.map(function (color, c) {
+			return renderCell(r, c, color);
+		});
+	}
+
+	function renderGrid() {
+		return grid.map(function (row, r) {
+			return renderRow(row, r);
+		});
+	}
+
+
+
+
+
+
+
 
 
 	return (
@@ -231,35 +278,7 @@ export function Canvas(props) {
 			display: "grid",
 			gridTemplateColumns: "repeat(" + cols + ", " + size + "px)"
 		}}>
-
-		{grid.map(function (row, r) {
-
-			return row.map(function (color, c) {
-
-				return (
-					<div key={r + "-" + c}
-
-						onMouseDown={function () {
-							handleMouseDown(r, c);
-						}}
-
-						onMouseEnter={function () {
-							handleMouseEnter(r, c);
-						}}
-
-						className="grid-cell"
-						
-						style={{
-							width: size,
-							height: size,
-							backgroundColor: color
-						}}
-
-					/>
-				);
-			});
-		})}
-
+			{renderGrid()}
 		</div>
 
 		<input
@@ -294,8 +313,6 @@ export function Canvas(props) {
 		</div>
 	);
 }
-
-
 
 
 

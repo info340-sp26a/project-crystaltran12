@@ -26,7 +26,7 @@ export function HomePage(props) {
 
     return (
         <>
-            <Navbar title="PixelBoard"/>
+            <Navbar title="PixelBoard" currentUser={props.currentUser} />
             <HeroBanner/>
             <TrendingPosts />
             <RecentPosts posts={posts} limit={5} />

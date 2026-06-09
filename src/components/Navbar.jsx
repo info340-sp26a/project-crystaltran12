@@ -2,13 +2,12 @@ import { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } from 'firebase/database';
 import { Dropdown } from 'react-bootstrap';
-import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth';
+import { getAuth, signOut } from 'firebase/auth';
 
-function Navbar({title}) {
+function Navbar({title, currentUser}) {
     const [usersArr, setUsersArr] = useState([]);
     const [postsArr, setPostsArr] = useState([]);
     const [searchState, setSearchState] = useState('');
-    const [currentUser, setCurrentUser] = useState(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -38,13 +37,6 @@ function Navbar({title}) {
             setUsersArr(dataArray);
         })
     }, [])
-
-    useEffect(() => {
-        const auth = getAuth();
-        onAuthStateChanged(auth, (user) => {
-            setCurrentUser(user);
-        });
-    }, []);
 
     const handleChange = (event) => {
         const value = event.target.value;
@@ -102,7 +94,7 @@ function Navbar({title}) {
                     <Dropdown autoClose={true}>
                         <Dropdown.Toggle>
                             <label htmlFor="search" className="bold">Search: </label>
-                            <input type="text" value={searchState} onChange={handleChange} placeholder="User and art search" />
+                            <input id="search" type="text" value={searchState} onChange={handleChange} placeholder="User and art search" />
                         </Dropdown.Toggle>
                         <Dropdown.Menu className="flex-Vertical">
                             {userSearchButtons}
@@ -112,7 +104,7 @@ function Navbar({title}) {
                 </form>
             <nav>
                 <NavLink to="/home">Home</NavLink>
-                {currentUser && <NavLink to={"/profile/" + currentUser.displayName}>Profile</NavLink>}
+                {currentUser && <NavLink to={"/profile/" + currentUser}>Profile</NavLink>}
                 <NavLink to="/explore">Explore</NavLink>
                 <NavLink to="/canvas">Create</NavLink>
                 {authLink}

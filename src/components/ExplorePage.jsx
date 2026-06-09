@@ -4,7 +4,7 @@ export function ExplorePage(props) {
     const { currentUser } = props;
     return (
         <>
-        <NavBar title="Explore"/>
+        <NavBar title="Explore" currentUser={currentUser}/>
         <PostInteract currentUser={currentUser}/>
         </>
         

@@ -4,6 +4,7 @@ import HeroBanner from './HeroBanner.jsx'
 import Navbar from './Navbar.jsx'
 import RecentPosts from './RecentPosts.jsx'
 import { CommunityGallery } from './CommunityGallery.jsx'
+import { TrendingPosts } from './TrendingPosts.jsx'
 
 export function HomePage(props) {
     const [posts, setPosts] = useState([]);
@@ -27,6 +28,7 @@ export function HomePage(props) {
         <>
             <Navbar title="PixelBoard"/>
             <HeroBanner/>
+            <TrendingPosts />
             <RecentPosts posts={posts} limit={5} />
             <CommunityGallery posts={posts} />
         </>

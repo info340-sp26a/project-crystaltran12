@@ -323,9 +323,12 @@ input, textarea {
     background-color:rgb(121, 168, 132);
 }
 
-.accordion .report-button {
+.accordion .report-button, .report-button {
     transform: none;
     color:#A3466E;
+    background: none;
+    border: none;
+    padding: 0;
 }
 
 .dropdown {

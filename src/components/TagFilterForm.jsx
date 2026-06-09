@@ -12,11 +12,6 @@ export function TagFilterForm(props) {
         return <option key={tag} value={tag}>{tag}</option>
     })
 
-    const handleClick = (event) => {
-        event.preventDefault();
-        applyFilter(tagFilterState);
-    }
-
     return (
         <div className="flex-Horizontal">
             <p className="bold">Fliter Tags:</p>

@@ -1,5 +1,0 @@
-[
-    {"name":"Jane Doe", "username":"janedoe", "profilePic":"img/profile_pic.png", "bio":"UW INFO 25' Love to create pixel art characters!", "location":"Seattle, WA", "joined": "January 2026", "coverPhoto":"img/cover.jpg"},
-    {"name":"Angela", "username":"nguyenka", "profilePic":"img/profile_pic.png", "bio":"I'm a UW student in the iSchool and I love art!", "location":"Seattle, WA", "joined":"April 2026", "coverPhoto":"img/bg-xl.jpg"},
-    {"name":"Max", "username":"mbange", "profilePic":"img/smiley.png", "bio":"I go to school at the University of Washington! I am passionate about music", "location":"Seattle, WA", "joined":"May 2026", "coverPhoto":"img/bg-blue.png"}
-]

@@ -4,9 +4,6 @@ import { getDatabase, ref, set as firebaseSet, push as firebasePush, onValue } f
 import { Dropdown } from 'react-bootstrap';
 import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth';
 
-import DEFAULT_USERS from '../data/users.json';
-import INITIAL_POSTS from '../data/posts.json';
-
 function Navbar({title}) {
     const [usersArr, setUsersArr] = useState([]);
     const [postsArr, setPostsArr] = useState([]);

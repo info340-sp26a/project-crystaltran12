@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, NavLink } from "react-router";
-import _ from "lodash";
 import { getDatabase, update, ref, onValue} from "firebase/database" ;
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import RecentPosts from './RecentPosts.jsx';
-
-import DEFAULT_USERS from '../data/users.json';
-import DEFAULT_POSTS from '../data/posts.json';
 
 export function UserDetail(props) {
     const urlParams = useParams();
@@ -53,23 +49,12 @@ export function UserDetail(props) {
 
     const isCurrentUser = currentUser && currentUser.displayName == userNameString;
 
-    let user = _.find(DEFAULT_USERS, {username: userNameString});
-
-    if (!user) {
-        if (!firebaseUser) return <div>Loading...</div>;
-        return (
-            <>
-                <ProfileHeader key={userNameString} user={firebaseUser} isCurrentUser={isCurrentUser} />
-                <AboutMe user={firebaseUser} isCurrentUser={isCurrentUser} username={userNameString} />
-                <RecentPosts posts={firebasePosts} currentUser={currentUser?.displayName} />
-            </>
-        )
-    }
+    if (!firebaseUser) return <div>Loading...</div>;
 
     return (
         <>
-            <ProfileHeader key={userNameString} user={user} isCurrentUser={isCurrentUser} />
-            <AboutMe user={user} isCurrentUser={isCurrentUser} username={userNameString} />
+            <ProfileHeader key={userNameString} user={firebaseUser} isCurrentUser={isCurrentUser} />
+            <AboutMe user={firebaseUser} isCurrentUser={isCurrentUser} username={userNameString} />
             <RecentPosts posts={firebasePosts} currentUser={currentUser?.displayName} />
         </>
     )
@@ -118,6 +103,7 @@ function ProfileHeader(props) {
                 backgroundImage: `url(${user.coverPhoto && (user.coverPhoto.startsWith("http") || user.coverPhoto.startsWith("data:")) ? user.coverPhoto : "../" + (user.coverPhoto || "img/cover.jpg")})`,
                 backgroundRepeat: "repeat-x",
                 backgroundSize: "auto 100%",
+                backgroundPosition: "center",
                 borderRadius: "20px"
             }} />
             <div className="profile-head">

@@ -115,7 +115,7 @@ function Navbar({title}) {
                 </form>
             <nav>
                 <NavLink to="/home">Home</NavLink>
-                <NavLink to={currentUser ? "/profile/" + currentUser.displayName : "/profile/janedoe"}>Profile</NavLink>
+                {currentUser && <NavLink to={"/profile/" + currentUser.displayName}>Profile</NavLink>}
                 <NavLink to="/explore">Explore</NavLink>
                 <NavLink to="/canvas">Create</NavLink>
                 {authLink}

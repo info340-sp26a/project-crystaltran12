@@ -230,11 +230,11 @@ function AboutMe(props) {
                 </>
             ) : (
                 <>
-                    <p>{bio}</p>
-                    <p>{location}</p>
+                    <p style={{marginBottom: 0}}>{bio}</p>
+                    <p style={{marginTop: 0}}>{location}</p>
                 </>
             )}
-            <p>Joined {user.joined}</p>
+            <p>Joined {new Date(user.joined).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</p>
         </section>
     );
 }

@@ -92,7 +92,8 @@ export default function LoginPage({ setCurrentUser }) {
             email: signupEmail,
             avatar: avatar,
             bio: bio,
-            location: location
+            location: location,
+            joined: Date.now()
           };
 
           return updateProfile(user, {

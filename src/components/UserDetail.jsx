@@ -12,6 +12,36 @@ export function UserDetail(props) {
     const urlParams = useParams();
     const userNameString = urlParams.userNameString;
     const [currentUser, setCurrentUser] = useState(null);
+    const [usersArr, setUsersArr] = useState([]);
+    const [postsArr, setPostsArr] = useState([]);
+
+    useEffect(() => {
+        const db = getDatabase();
+        const postRef = ref(db, "posts");
+
+        onValue(postRef, (snapshot) => {
+            const data = snapshot.val();
+            const dataKeys = Object.keys(data);
+            const dataArray = dataKeys.map((key) => {
+                return { firebaseKey: key, ...data[key]}
+            })
+            setPostsArr(dataArray);
+        })
+    }, [])
+
+    useEffect(() => {
+        const db = getDatabase();
+        const userRef = ref(db, "users");
+
+        onValue(userRef, (snapshot) => {
+            const data = snapshot.val();
+            const dataKeys = Object.keys(data);
+            const dataArray = dataKeys.map((key) => {
+                return { firebaseKey: key, ...data[key]}
+            })
+            setUsersArr(dataArray);
+        })
+    }, [])
 
     useEffect(() => {
         const auth = getAuth();
@@ -20,7 +50,7 @@ export function UserDetail(props) {
 
     const isCurrentUser = currentUser && currentUser.displayName == userNameString;
 
-    let user = _.find(DEFAULT_USERS, {username: userNameString});
+    let user = _.find(usersArr, {username: userNameString});
 
     if(!user) {
         const joinDate = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
@@ -34,7 +64,7 @@ export function UserDetail(props) {
         )
     }
 
-    let posts = DEFAULT_POSTS.filter((postObj) => {
+    let posts = postsArr.filter((postObj) => {
         return postObj.username == user.username
     })
 
@@ -52,10 +82,10 @@ function ProfileHeader(props) {
     const isCurrentUser = props.isCurrentUser;
     return (
         <div className="cover-section">
-            <img src={"../"+user.coverPhoto} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
+            <img src={"../img/cover.jpg"} alt="Cover photo of UW cherry blossoms" className="cover-photo" />
             <div className="profile-head">
                 <div className="flex-Horizontal">
-                    <img src={"../"+user.profilePic} alt="Profile picture of user" className="small-profile" />
+                    <img src={user.avatar} alt="Profile picture of user" className="small-profile" />
                     <div className="username">
                         <h2>{user.name}</h2>
                         <p>{user.username}</p>

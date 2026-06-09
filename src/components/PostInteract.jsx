@@ -27,6 +27,7 @@ export function PostInteract(props) {
             const dataArray = dataKeys.map((key) => {
                 return { firebaseKey: key, ...data[key]}
             })
+
             setPostStateArray(dataArray);
         })
     }, [])
@@ -67,7 +68,7 @@ export function PostInteract(props) {
         if (tagFilterState === "") {
             return post;
         } else if (post.tag !== "") {
-        return post.tag.split(",").includes(tagFilterState); 
+            return post.tag.split(",").includes(tagFilterState); 
         }
     })
 
@@ -102,7 +103,7 @@ export function PostInteract(props) {
         return(
             <div className="post" key={postObj.key}>
                 <PostContent post={postObj} tags={tagElemArr}/>
-                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser}/>
+                <InteractionForm comments={commentElemArr} postObj={postObj} addComment={addComment} currentUser={currentUser} individualPost={individualPost}/>
             </div>
         )
     })

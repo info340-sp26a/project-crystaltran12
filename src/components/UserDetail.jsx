@@ -14,36 +14,6 @@ export function UserDetail(props) {
     const [currentUser, setCurrentUser] = useState(null);
     const [firebaseUser, setFirebaseUser] = useState(null);
     const [firebasePosts, setFirebasePosts] = useState([]); 
-    const [usersArr, setUsersArr] = useState([]);
-    const [postsArr, setPostsArr] = useState([]);
-
-    useEffect(() => {
-        const db = getDatabase();
-        const postRef = ref(db, "posts");
-
-        onValue(postRef, (snapshot) => {
-            const data = snapshot.val();
-            const dataKeys = Object.keys(data);
-            const dataArray = dataKeys.map((key) => {
-                return { firebaseKey: key, ...data[key]}
-            })
-            setPostsArr(dataArray);
-        })
-    }, [])
-
-    useEffect(() => {
-        const db = getDatabase();
-        const userRef = ref(db, "users");
-
-        onValue(userRef, (snapshot) => {
-            const data = snapshot.val();
-            const dataKeys = Object.keys(data);
-            const dataArray = dataKeys.map((key) => {
-                return { firebaseKey: key, ...data[key]}
-            })
-            setUsersArr(dataArray);
-        })
-    }, [])
 
     useEffect(() => {
         const auth = getAuth();
@@ -83,7 +53,7 @@ export function UserDetail(props) {
 
     const isCurrentUser = currentUser && currentUser.displayName == userNameString;
 
-    let user = _.find(usersArr, {username: userNameString});
+    let user = _.find(DEFAULT_USERS, {username: userNameString});
 
     if (!user) {
         if (!firebaseUser) return <div>Loading...</div>;
@@ -96,15 +66,11 @@ export function UserDetail(props) {
         )
     }
 
-    let posts = postsArr.filter((postObj) => {
-        return postObj.username == user.username
-    })
-
     return (
         <>
             <ProfileHeader user={user} isCurrentUser={isCurrentUser} />
             <AboutMe user={user} isCurrentUser={isCurrentUser} username={userNameString} />
-            <RecentPosts posts={[...posts, ...firebasePosts]} currentUser={currentUser?.displayName} />
+            <RecentPosts posts={firebasePosts} currentUser={currentUser?.displayName} />
         </>
     )
 }

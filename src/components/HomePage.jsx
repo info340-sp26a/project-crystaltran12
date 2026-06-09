@@ -25,12 +25,12 @@ export function HomePage(props) {
     }, []);
 
     return (
-        <>
+        <main>
             <Navbar title="PixelBoard"/>
             <HeroBanner/>
             <TrendingPosts />
             <RecentPosts posts={posts} limit={5} />
             <CommunityGallery posts={posts} />
-        </>
+        </main>
     )
 }

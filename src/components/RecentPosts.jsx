@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 
 function RecentPosts(props) {
     let posts = [...props.posts];
-    posts.sort((postA, postB) => postB.timestamp - postA.timestamp);
+    posts.sort((postA, postB) => (postB.timestamp || 0) - (postA.timestamp || 0));
     posts = posts.slice(0, 5);
 
     let postCards = posts.map(function(post) {

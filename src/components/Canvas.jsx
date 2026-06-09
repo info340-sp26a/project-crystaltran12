@@ -145,6 +145,11 @@ export function Canvas(props) {
 				try{
 					const user = getAuth().currentUser;
 
+					if (!user) {
+						setAlertMessage("You must be logged in to post artwork.");
+						return;
+					}
+
 					const username = user.displayName;
 					const timestamp = Date.now();
 					const key = username+"_"+timestamp;
@@ -283,6 +288,7 @@ export function Canvas(props) {
 
 		<input
 			type="text"
+			label="Title"
 			placeholder="Title"
 			value={title}
 			onChange={
@@ -292,6 +298,7 @@ export function Canvas(props) {
 		/>
 		<input
 			type="text"
+			label="Caption"
 			placeholder="Caption"
 			value={caption}
 			onChange={
@@ -301,6 +308,7 @@ export function Canvas(props) {
 		/>
 		<input
 			type="text"
+			label="Tags"
 			placeholder="Tags"
 			value={tag}
 			onChange={

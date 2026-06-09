@@ -450,6 +450,44 @@ button.like:hover {
     border-radius: 5rem;;
 }
 
+.gallery-carousel {
+    max-width: 420px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.gallery-carousel .carousel-control-prev {
+    left: -60px;
+}
+
+.gallery-carousel .carousel-control-next {
+    right: -60px;
+}
+
+.gallery-carousel .carousel-control-prev-icon,
+.gallery-carousel .carousel-control-next-icon {
+    filter: invert(29%) sepia(29%) saturate(1087%) hue-rotate(286deg) brightness(94%) contrast(88%);
+}
+
+.gallery-carousel-img {
+    width: 420px;
+    height: 420px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+    margin: 0 auto;
+}
+
+.gallery-carousel-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(244, 214, 237, 0.85);
+    padding: 0.5rem;
+    text-align: center;
+}
+
 .gallery {
     display: flex;
     flex-wrap: wrap;

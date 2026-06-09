@@ -288,6 +288,7 @@ export function Canvas(props) {
 
 		<input
 			type="text"
+			label="Title"
 			placeholder="Title"
 			value={title}
 			onChange={
@@ -297,6 +298,7 @@ export function Canvas(props) {
 		/>
 		<input
 			type="text"
+			label="Caption"
 			placeholder="Caption"
 			value={caption}
 			onChange={
@@ -306,6 +308,7 @@ export function Canvas(props) {
 		/>
 		<input
 			type="text"
+			label="Tags"
 			placeholder="Tags"
 			value={tag}
 			onChange={

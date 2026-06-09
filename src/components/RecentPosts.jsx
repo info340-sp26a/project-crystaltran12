@@ -6,7 +6,7 @@ import { InteractionForm } from "./InteractionForm.jsx";
 import { ReportComment } from "./ReportComment.jsx";
 
 function RecentPosts(props) {
-    let posts = props.posts;
+    let posts = [...props.posts].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)).slice(0, 5);
     const currentUser = props.currentUser;
     const [commentStateArray, setCommentStateArray] = useState([]);
 

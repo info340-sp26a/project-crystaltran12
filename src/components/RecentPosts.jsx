@@ -50,7 +50,6 @@ function RecentPosts(props) {
             src: postSrc,
             tag: post.tag || "",
             firebaseKey: post.firebaseKey || post.id || String(index),
-            key: post.firebaseKey || post.id || String(index)
         };
 
         let tagElemArr = [<p className="tag" key="none">None</p>];
